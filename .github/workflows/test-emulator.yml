@@ -82,7 +82,7 @@ jobs:
       - name: Run app on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 33
           arch: x86_64
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
@@ -90,7 +90,10 @@ jobs:
             adb install -r -g $(find code -name "*.apk" | head -1)
             adb logcat -c
             adb shell monkey -p org.daneshgah.lenzyab -c android.intent.category.LAUNCHER 1
-            sleep 40
+            sleep 30
+            adb emu geo fix 51.3380 35.6997
+            sleep 10
+            adb emu geo fix 51.3385 35.7001
             adb shell screencap -p /sdcard/screen1.png
             adb pull /sdcard/screen1.png screen1.png
             sleep 20

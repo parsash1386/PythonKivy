@@ -514,9 +514,115 @@ class DemoCamera(Widget):
 # =========================================================
 # GPS (اسلایدهای ۱۲ تا ۱۶ ارائه)
 # =========================================================
+class AndroidLocation:
+    """
+    GPS روی اندروید، مستقیماً با Pyjnius.
+
+    Plyer 2.1.0 فقط onLocationChanged(Location) را دارد، ولی اندروید ۱۲ به بعد
+    موقعیت‌ها را با onLocationChanged(List) می‌فرستد و Plyer هیچ موقعیتی نمی‌گیرد
+    (همان مشکل اسلاید ۱۶ ارائه). طبق قاعده‌ی ارائه، وقتی Plyer کافی نیست سراغ
+    Pyjnius می‌رویم و LocationManager خود اندروید را مستقیم صدا می‌زنیم.
+    """
+
+    PROVIDERS = ("gps", "network", "fused")   # ماهواره، شبکه، ترکیبی (اندروید ۱۲+)
+
+    def __init__(self, on_location, on_status):
+        from jnius import PythonJavaClass, autoclass, java_method
+
+        self.on_location = on_location
+        self.on_status = on_status
+        Context = autoclass("android.content.Context")
+        self.Looper = autoclass("android.os.Looper")
+        activity = autoclass("org.kivy.android.PythonActivity").mActivity
+        self.manager = activity.getSystemService(Context.LOCATION_SERVICE)
+        owner = self
+
+        class Listener(PythonJavaClass):
+            __javainterfaces__ = ["android/location/LocationListener"]
+
+            @java_method("(Landroid/location/Location;)V")
+            def onLocationChanged(self, location):
+                owner.deliver(location)
+
+            # اندروید ۱۲ به بعد: چند موقعیت با هم؛ آخرینش را برمی‌داریم
+            @java_method("(Ljava/util/List;)V", name="onLocationChanged")
+            def onLocationChangedList(self, locations):
+                if locations.size() > 0:
+                    owner.deliver(locations.get(locations.size() - 1))
+
+            @java_method("(I)V")
+            def onFlushComplete(self, request_code):
+                pass
+
+            @java_method("(Ljava/lang/String;)V")
+            def onProviderEnabled(self, provider):
+                owner.on_status("provider-enabled", provider)
+
+            @java_method("(Ljava/lang/String;)V")
+            def onProviderDisabled(self, provider):
+                owner.on_status("provider-disabled", provider)
+
+            @java_method("(Ljava/lang/String;ILandroid/os/Bundle;)V")
+            def onStatusChanged(self, provider, status, extras):
+                pass
+
+        # باید به listener ارجاع نگه داریم، وگرنه پایتون پاکش می‌کند و برنامه کرش می‌کند
+        self.listener = Listener()
+
+    def start(self, min_time, min_distance):
+        """درخواست موقعیت از همه‌ی منبع‌های موجود؛ برمی‌گرداند: (منبع‌ها، روشن بودن Location)."""
+        available = self.manager.getAllProviders()
+        started = []
+        for provider in self.PROVIDERS:
+            try:
+                if not available.contains(provider):
+                    continue
+                self.manager.requestLocationUpdates(provider, int(min_time), float(min_distance),
+                                                    self.listener, self.Looper.getMainLooper())
+                started.append(provider)
+            except Exception:
+                pass    # مثلاً اگر کاربر فقط «موقعیت تقریبی» داده باشد، gps مجاز نیست
+
+        # آخرین موقعیت ذخیره‌شده‌ی گوشی را فوراً نشان می‌دهیم تا کاربر منتظر نماند
+        best = None
+        for provider in started:
+            try:
+                loc = self.manager.getLastKnownLocation(provider)
+                if loc is not None and (best is None or loc.getTime() > best.getTime()):
+                    best = loc
+            except Exception:
+                pass
+        if best is not None:
+            self.deliver(best, cached=True)
+
+        enabled = False
+        for provider in ("gps", "network"):
+            try:
+                enabled = enabled or bool(self.manager.isProviderEnabled(provider))
+            except Exception:
+                pass
+        return started, enabled
+
+    def stop(self):
+        try:
+            self.manager.removeUpdates(self.listener)
+        except Exception:
+            pass
+
+    def deliver(self, location, cached=False):
+        # مقدارها را همین‌جا (در ترد جاوا) می‌خوانیم و فقط عدد به پایتون می‌دهیم
+        self.on_location(
+            lat=location.getLatitude(), lon=location.getLongitude(),
+            accuracy=location.getAccuracy() if location.hasAccuracy() else None,
+            altitude=location.getAltitude() if location.hasAltitude() else None,
+            speed=location.getSpeed() if location.hasSpeed() else None,
+            bearing=location.getBearing() if location.hasBearing() else None,
+            source=location.getProvider(), cached=cached)
+
+
 class GpsService:
     """
-    مدیریت GPS با Plyer.
+    مدیریت GPS: روی اندروید با کلاس AndroidLocation (Pyjnius) و در بقیه‌ی سیستم‌ها با Plyer.
     اگر Plyer یا GPS در دستگاه نباشد (مثلاً روی ویندوز)، NotImplementedError
     می‌گیریم و موقعیت را شبیه‌سازی می‌کنیم تا برنامه قابل تست باشد.
     """
@@ -530,10 +636,24 @@ class GpsService:
         self.status_text = "خاموش"
         self._demo_event = None
         self._demo_angle = 0.0
+        self._android = None
 
     def start(self):
         if self.mode in ("real", "waiting", "demo"):
             return
+        if platform == "android":
+            try:
+                self._android = AndroidLocation(self._on_location, self._on_status)
+                providers, enabled = self._android.start(1000, 1)
+                if not providers:
+                    raise RuntimeError("no location provider")
+                self.mode = "waiting"
+                self.status_text = ("در انتظار موقعیت..." if enabled
+                                    else "سرویس موقعیت (Location) گوشی خاموش است")
+                self.on_update()
+                return
+            except Exception:
+                self._android = None      # اگر نشد، با Plyer امتحان می‌کنیم
         try:
             if gps is None:
                 raise NotImplementedError
@@ -556,10 +676,14 @@ class GpsService:
 
     def stop(self):
         if self.mode in ("real", "waiting"):
-            try:
-                gps.stop()
-            except Exception:
-                pass
+            if self._android is not None:
+                self._android.stop()
+                self._android = None
+            else:
+                try:
+                    gps.stop()
+                except Exception:
+                    pass
             self.mode = "off"
         elif self.mode == "demo":
             if self._demo_event:
@@ -571,20 +695,30 @@ class GpsService:
         self.status_text = "مجوز موقعیت داده نشد"
         self.on_update()
 
+    SOURCES = {"gps": "GPS فعال است (ماهواره)",
+               "network": "موقعیت از شبکه (دقت کمتر)",
+               "fused": "موقعیت ترکیبی (ماهواره و شبکه)"}
+
     @mainthread
     def _on_location(self, **kw):
         # فقط lat و lon تضمین شده‌اند؛ بقیه را با get می‌خوانیم (اسلاید ۱۵)
-        self.mode = "real"
-        self.status_text = "GPS فعال است"
+        if kw.get("cached"):
+            self.status_text = "آخرین موقعیت ذخیره‌شده — در انتظار موقعیت جدید..."
+        else:
+            self.mode = "real"
+            self.status_text = self.SOURCES.get(kw.get("source"), "GPS فعال است")
         self._store(kw["lat"], kw["lon"], kw.get("accuracy"), kw.get("altitude"),
                     kw.get("speed"), kw.get("bearing"))
 
     @mainthread
     def _on_status(self, stype, status):
+        # status نام منبع است (gps یا network)؛ فقط خاموش/روشن شدن ماهواره را گزارش می‌کنیم
+        if status not in ("gps", None) and self._android is not None:
+            return
         if stype == "provider-disabled":
-            self.status_text = "سرویس موقعیت گوشی خاموش است"
-        elif stype == "provider-enabled":
-            self.status_text = "در انتظار ماهواره..."
+            self.status_text = "سرویس موقعیت (Location) گوشی خاموش است"
+        elif stype == "provider-enabled" and self.mode != "real":
+            self.status_text = "در انتظار موقعیت..."
         self.on_update()
 
     def _demo_tick(self, dt):
