@@ -8,6 +8,10 @@ on:
         description: "شماره‌ی اجرای Build APK که APK آن تست شود"
         required: true
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
