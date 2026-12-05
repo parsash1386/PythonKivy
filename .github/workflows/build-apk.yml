@@ -38,6 +38,19 @@ jobs:
             code/.buildozer
           key: buildozer-${{ hashFiles('code/buildozer.spec') }}
 
+      # Buildozer همیشه جدیدترین build-tools را نصب می‌کند که الان نسخه‌ی پیش‌نمایش
+      # (rc) است و نصب نمی‌شود؛ پس یک نسخه‌ی پایدار را از قبل نصب می‌کنیم.
+      - name: Prepare Android SDK with stable build-tools
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          if [ ! -d "$SDK/build-tools" ]; then
+            mkdir -p "$SDK" && cd "$SDK"
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip
+            unzip -q -o commandlinetools-linux-6514223_latest.zip
+            yes | ./tools/bin/sdkmanager --sdk_root="$SDK" "platform-tools" "build-tools;34.0.0" "platforms;android-33" > /dev/null || true
+          fi
+          ls "$SDK/build-tools"
+
       - name: Build APK
         working-directory: code
         run: yes | buildozer -v android debug
