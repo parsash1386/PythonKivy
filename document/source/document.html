@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مستند پروژه لنزیاب</title>
+<style>
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Bold.ttf"); font-weight: 700; }
+
+@page {
+  size: A4; margin: 19mm 15mm 17mm 15mm;
+  @top-right { content: "لنزیاب — مستند پروژه"; font-family: "Vazirmatn"; font-size: 8.5pt; color: #8a94a6; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-left { content: "دوربین و GPS در Kivy"; font-family: "Vazirmatn"; font-size: 8.5pt; color: #8a94a6; vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-center { content: counter(page, persian); font-family: "Vazirmatn"; font-size: 9.5pt; color: #5d6779; vertical-align: top; padding-top: 4mm; }
+}
+@page cover {
+  margin: 0;
+  @top-right { content: none; } @top-left { content: none; } @bottom-center { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body {
+  font-family: "Vazirmatn", sans-serif; font-size: 9.9pt; line-height: 1.7;
+  color: #1d2535; margin: 0; text-align: justify;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+p { margin: 0 0 9px; }
+b, strong { color: #0f1b33; }
+.en { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; font-size: 0.92em; color: #1f4fb5; }
+
+/* ---------- جلد ---------- */
+.cover { page: cover; width: 210mm; height: 296mm; position: relative; overflow: hidden; background: #fff; }
+.cover .band { position: absolute; top: 0; right: 0; left: 0; height: 168mm; background: #0b0f17; }
+.cover .stripe { position: absolute; top: 0; height: 3mm; width: 33.4%; }
+.cover .glow { position: absolute; width: 150mm; height: 150mm; border-radius: 50%; left: -30mm; top: 10mm;
+  background: radial-gradient(circle, rgba(79,140,255,0.28), rgba(79,140,255,0) 65%); }
+.cover .phone { position: absolute; left: 20mm; top: 22mm; width: 66mm; border-radius: 7mm;
+  border: 2.2mm solid #1c2433; box-shadow: 0 6mm 16mm rgba(0,0,0,0.55); }
+.cover .titles { position: absolute; right: 18mm; top: 34mm; width: 100mm; color: #fff; text-align: right; }
+.cover .uni { font-size: 11pt; color: #c9d3e3; }
+.cover .course { font-size: 9.5pt; color: #8d99ae; margin-bottom: 16mm; }
+.cover .apptitle { font-weight: 700; font-size: 46pt; margin: 0; line-height: 1.2; color: #fff; }
+.cover .sub { font-size: 14pt; color: #2dd4bf; margin-top: 3mm; line-height: 1.6; }
+.cover .line { width: 30mm; height: 1.2mm; background: #fbbf24; margin: 6mm 0 5mm auto; border-radius: 1mm; }
+.cover .based { font-size: 9.5pt; color: #aab4c6; line-height: 1.9; }
+.cover .cards { position: absolute; top: 182mm; right: 18mm; left: 18mm; display: flex; gap: 5mm; }
+.cover .card { flex: 1; background: #f3f6fb; border-radius: 3mm; padding: 4mm 5mm; border-top: 1.2mm solid #4f8cff; }
+.cover .card:nth-child(2) { border-top-color: #2dd4bf; }
+.cover .card:nth-child(3) { border-top-color: #fbbf24; }
+.cover .card .k { font-size: 8.5pt; color: #6b7588; }
+.cover .card .v { font-size: 11pt; font-weight: 700; color: #0f1b33; line-height: 1.8; }
+.cover .date { position: absolute; bottom: 16mm; right: 18mm; font-size: 10pt; color: #6b7588; }
+.cover .tech { position: absolute; bottom: 16mm; left: 18mm; font-size: 9pt; color: #9aa3b5; direction: ltr; }
+
+/* ---------- فهرست ---------- */
+.toc-title { font-size: 20pt; font-weight: 700; color: #0f1b33; margin: 0 0 6mm; }
+.toc { list-style: none; padding: 0; margin: 0; column-count: 2; column-gap: 10mm; }
+.toc li { display: flex; align-items: baseline; gap: 5px; line-height: 1.85; break-inside: avoid; }
+.toc li.ch { font-weight: 700; color: #0f1b33; margin-top: 7px; font-size: 10.5pt; break-after: avoid; }
+.toc li.sec { padding-right: 6mm; font-size: 9.4pt; color: #3a4558; }
+.toc .dots { flex: 1; border-bottom: 1.5px dotted #b8c0cf; transform: translateY(-4px); }
+.toc .pg { min-width: 7mm; text-align: left; }
+
+/* ---------- تیترها ---------- */
+h1.chapter { break-after: avoid; font-size: 18pt; color: #0f1b33; margin: 9mm 0 4mm; padding-bottom: 2.5mm;
+  border-bottom: 2px solid #e3e8f0; position: relative; }
+h1.chapter .num { display: inline-block; background: #0b0f17; color: #fbbf24; font-size: 12pt;
+  padding: 1px 12px; border-radius: 6px; margin-left: 8px; vertical-align: middle; }
+h2 { font-size: 12.5pt; color: #2457c5; margin: 14px 0 5px; break-after: avoid; }
+h3 { font-size: 11.2pt; color: #0f1b33; margin: 12px 0 4px; }
+
+/* ---------- اجزا ---------- */
+ul, ol { margin: 0 0 10px; padding-right: 22px; }
+li { margin-bottom: 3px; }
+pre {
+  direction: ltr; text-align: left; background: #0f1623; color: #e3e9f2;
+  font-family: Consolas, "Vazirmatn", monospace; font-size: 8.1pt; line-height: 1.42;
+  padding: 8px 12px; border-radius: 8px; border-left: 4px solid #2dd4bf;
+  white-space: pre-wrap; break-inside: avoid; margin: 6px 0 12px;
+}
+pre .c { color: #7f8ea3; }
+pre bdi { font-family: "Vazirmatn"; font-size: 7.9pt; }
+pre .k { color: #ff8fb1; }
+pre .s { color: #9be29b; }
+pre .f { color: #7cc4ff; }
+pre .fa { font-family: "Vazirmatn"; font-size: 8.4pt; }
+.codecap { font-size: 9pt; color: #6b7588; margin: -6px 0 12px; text-align: center; }
+
+table { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 6px 0 12px; line-height: 1.7; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th { background: #13203a; color: #fff; font-weight: 700; padding: 6px 10px; text-align: right; }
+td { border-bottom: 1px solid #e1e6ee; padding: 6px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: #f6f8fb; }
+td code, p code, li code { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; font-size: 0.9em;
+  background: #eef2f8; color: #1f4fb5; padding: 0 4px; border-radius: 3px; }
+
+figure { margin: 8px 0 14px; text-align: center; break-inside: avoid; }
+figcaption { font-size: 9.2pt; color: #5d6779; margin-top: 4px; }
+.shot { border-radius: 9px; box-shadow: 0 1.5mm 4mm rgba(15,27,51,0.28); }
+.row { display: flex; justify-content: center; gap: 7mm; align-items: flex-start; break-inside: avoid; }
+.row figure { margin: 6px 0 10px; }
+.side { display: flex; gap: 7mm; align-items: flex-start; break-inside: avoid; margin: 4px 0 10px; }
+.side .text { flex: 1; }
+.side figure { margin: 0; flex: 0 0 auto; }
+.side figure.fl { order: 2; }
+
+.note { background: #fff8e4; border-right: 4px solid #fbbf24; padding: 8px 12px; border-radius: 6px;
+  margin: 8px 0 12px; font-size: 10.2pt; break-inside: avoid; }
+.tip { background: #e9fbf8; border-right: 4px solid #2dd4bf; padding: 8px 12px; border-radius: 6px;
+  margin: 8px 0 12px; font-size: 10.2pt; break-inside: avoid; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 6px 0 12px; }
+.feat div { background: #f4f7fb; border-radius: 6px; padding: 6px 10px; font-size: 10pt; border-right: 3px solid #4f8cff; }
+.feat div:nth-child(3n+2) { border-right-color: #2dd4bf; }
+.feat div:nth-child(3n) { border-right-color: #fbbf24; }
+.diagram { width: 100%; break-inside: avoid; margin: 4px 0 4px; }
+.avoid { break-inside: avoid; }
+.refs li { font-size: 9.4pt; margin-bottom: 0; line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<!-- ======================= جلد ======================= -->
+<section class="cover">
+  <div class="band"></div>
+  <div class="stripe" style="right:0;background:#4f8cff"></div>
+  <div class="stripe" style="right:33.3%;background:#2dd4bf"></div>
+  <div class="stripe" style="right:66.6%;background:#fbbf24"></div>
+  <div class="glow"></div>
+  <img class="phone" src="images/01_camera.png" alt="">
+  <div class="titles">
+    <div class="uni">دانشکده‌ی شهید شمسی‌پور</div>
+    <div class="course">پروژه‌ی درس آزمایشگاه نرم‌افزار گرافیکی</div>
+    <div class="apptitle">لنزیاب</div>
+    <div class="sub">اپلیکیشن دوربین با موقعیت‌یاب GPS<br>با Python و Kivy</div>
+    <div class="line"></div>
+    <div class="based">مستند پروژه‌ی عملی ارائه‌ی<br>«دسترسی به قابلیت‌های سخت‌افزاری اندروید و حسگرها:<br>GPS و دوربین در Kivy»</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="k">ارائه‌دهندگان</div><div class="v">عرفان طالبی<br>سید مهدیار ابراهیمی<br>پارسا شفیعی</div></div>
+    <div class="card"><div class="k">درس</div><div class="v">آزمایشگاه نرم‌افزار گرافیکی</div></div>
+    <div class="card"><div class="k">استاد</div><div class="v">مسعود شفیعی</div></div>
+  </div>
+  <div class="date">آذر ۱۴۰۵</div>
+  <div class="tech">Python 3.13 · Kivy 2.3.1 · Plyer 2.1</div>
+</section>
+
+<!-- ======================= فهرست ======================= -->
+<section class="tocpage" style="break-after: page">
+  <div class="toc-title">فهرست مطالب</div>
+  <ul class="toc" id="toc"><!--TOC--></ul>
+</section>
+
+<!-- ======================= فصل ۱ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۱</span>مقدمه</h1>
+
+<h2>۱-۱. هدف پروژه</h2>
+<p>
+در ارائه‌ی کلاسی با موضوع «دسترسی به قابلیت‌های سخت‌افزاری اندروید و حسگرها: GPS و دوربین در Kivy» دیدیم که
+گوشی هوشمند در واقع مجموعه‌ای از حسگرهاست: موقعیت‌یاب، دوربین، شتاب‌سنج، قطب‌نما و … . همچنین دیدیم که با
+فریم‌ورک <b>Kivy</b> می‌توان یک بار کد پایتون نوشت و آن را هم روی کامپیوتر و هم روی اندروید اجرا کرد. هدف این پروژه
+این است که آن مطالب نظری را در یک برنامه‌ی واقعی و قابل اجرا پیاده کنیم.
+</p>
+<p>
+برای این کار یک اپلیکیشن دوربین ساده به نام <b>«لنزیاب»</b> ساخته‌ایم. اسم برنامه از دو بخش «لنز» (دوربین) و «یاب»
+(مثل موقعیت‌یاب) ساخته شده است، چون برنامه دو کار اصلی دارد: <b>عکس گرفتن</b> با دوربین گوشی و <b>گرفتن موقعیت GPS</b>
+کاربر. موقعیت کاربر هم به‌صورت زنده نمایش داده می‌شود و هم همراه هر عکس ذخیره و روی خود عکس مهر می‌شود.
+</p>
+
+<h2>۱-۲. ارتباط پروژه با ارائه</h2>
+<p>
+ارائه سه بخش داشت و برنامه‌ی لنزیاب از هر سه بخش استفاده می‌کند. جدول زیر نشان می‌دهد هر اسلاید در کدام قسمت برنامه
+به کار رفته است:
+</p>
+<table>
+  <thead><tr><th style="width:30%">بخش ارائه</th><th style="width:22%">اسلایدها</th><th>استفاده در برنامه‌ی لنزیاب</th></tr></thead>
+  <tr><td>مبانی Kivy، Buildozer و مجوزها</td><td>۳ تا ۸</td><td>ساختار برنامه با Kivy، فایل <code>buildozer.spec</code>، درخواست مجوز دوربین و موقعیت در زمان اجرا</td></tr>
+  <tr><td>Plyer، حسگرها و GPS</td><td>۹ تا ۱۶</td><td>کلاس <code>GpsService</code> با <code>gps.configure</code> و <code>gps.start</code>، دکوراتور <code>@mainthread</code>، مدیریت <code>NotImplementedError</code>، توقف GPS در <code>on_pause</code></td></tr>
+  <tr><td>دوربین، تست و خطایابی</td><td>۱۷ تا ۲۲</td><td>ویجت <code>Camera</code>، گرفتن عکس از پیش‌نمایش، ذخیره در <code>user_data_dir</code>، اصلاح چرخش پیش‌نمایش، تست اول روی کامپیوتر با شرط <code>platform</code></td></tr>
+</table>
+
+<h2>۱-۳. خلاصه‌ی قابلیت‌ها</h2>
+<p>برنامه عمداً ساده نگه داشته شده تا در حد مطالب درس باشد، ولی قابلیت‌های اصلی یک برنامه‌ی دوربین را دارد:</p>
+<div class="feat">
+  <div><b>پیش‌نمایش زنده</b> تصویر دوربین در صفحه‌ی اصلی</div>
+  <div><b>گرفتن عکس</b> با دکمه‌ی گرد، انیمیشن فلش و پیام تأیید</div>
+  <div><b>جابه‌جایی دوربین</b> جلو و عقب</div>
+  <div><b>شش فیلتر رنگی</b>: عادی، سیاه‌وسفید، قدیمی، سرد، نگاتیو، پیکسلی</div>
+  <div><b>تایمر عکس</b>: خاموش، ۳ ثانیه یا ۱۰ ثانیه با شمارش معکوس</div>
+  <div><b>خطوط راهنما</b> برای کادربندی با قانون یک‌سوم</div>
+  <div><b>چرخش پیش‌نمایش</b> برای مشکل رایج دوربین در اندروید</div>
+  <div><b>GPS زنده</b>: مختصات، دقت، ارتفاع، سرعت و مسیر حرکت</div>
+  <div><b>مهر مکان و زمان</b>: تاریخ شمسی و مختصات روی عکس</div>
+  <div><b>گالری</b>: دیدن عکس‌ها، اطلاعات هر عکس، نمایش روی نقشه و حذف</div>
+  <div><b>حالت نمایشی</b> برای کامپیوترهایی که دوربین یا GPS ندارند</div>
+  <div><b>رابط فارسی</b> با فونت وزیر و پشتیبانی درست از راست‌به‌چپ</div>
+</div>
+
+<h2>۱-۴. ابزارها و کتابخانه‌ها</h2>
+<table>
+  <thead><tr><th style="width:26%">ابزار</th><th style="width:16%">نسخه</th><th>کاربرد در پروژه</th></tr></thead>
+  <tr><td>Python</td><td class="en">3.13</td><td>زبان برنامه‌نویسی</td></tr>
+  <tr><td>Kivy</td><td class="en">2.3.1</td><td>رابط کاربری، ویجت دوربین، گرافیک و انیمیشن</td></tr>
+  <tr><td>Plyer</td><td class="en">2.1.0</td><td>دسترسی به GPS و لرزش گوشی</td></tr>
+  <tr><td>arabic-reshaper</td><td class="en">3.0.1</td><td>چسباندن درست حروف فارسی</td></tr>
+  <tr><td>python-bidi</td><td class="en">0.4.2 / 0.6</td><td>نمایش راست‌به‌چپ متن فارسی</td></tr>
+  <tr><td>Buildozer و python-for-android</td><td>آخرین نسخه</td><td>ساخت فایل APK برای اندروید</td></tr>
+</table>
+<p>
+کل برنامه در <b>یک فایل</b> به نام <code>main.py</code> نوشته شده و از پایگاه داده استفاده نمی‌کند. عکس‌ها به‌صورت فایل PNG
+و اطلاعات آن‌ها (زمان، مختصات، فیلتر) در یک فایل JSON کوچک کنار عکس‌ها ذخیره می‌شود.
+</p>
+
+<!-- ======================= فصل ۲ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۲</span>مبانی: Kivy و ساخت برنامه‌ی اندروید</h1>
+
+<h2>۲-۱. Kivy چیست؟</h2>
+<p>
+Kivy یک فریم‌ورک متن‌باز پایتون برای ساخت رابط کاربری چندپلتفرمی است. برنامه‌ای که با Kivy نوشته می‌شود بدون تغییر
+روی ویندوز، لینوکس، مک، اندروید و iOS اجرا می‌شود. Kivy از لمس و چندلمسی پشتیبانی می‌کند، همه‌چیز را با
+<b>OpenGL ES</b> رسم می‌کند و مجوز آن MIT است؛ یعنی برای پروژه‌های شخصی و تجاری رایگان است. ظاهر برنامه را می‌توان با
+زبان KV یا مستقیم با پایتون طراحی کرد. در این پروژه همه‌چیز با پایتون نوشته شده است.
+</p>
+<p>
+چون Kivy همه‌چیز را با OpenGL رسم می‌کند، کارهای گرافیکی مثل رسم دایره و خط روی <code>canvas</code>، انیمیشن با
+<code>Animation</code> و حتی شیدرهای GLSL برای فیلتر عکس به‌راحتی در دسترس است. در لنزیاب از همه‌ی این امکانات استفاده
+شده است: دکمه‌ی عکس، آیکون جابه‌جایی دوربین و مسیر GPS همه با <code>canvas</code> رسم شده‌اند.
+</p>
+
+<h2>۲-۲. از کد پایتون تا برنامه‌ی اندروید</h2>
+<p>
+گوشی اندروید مستقیماً پایتون اجرا نمی‌کند. برای همین باید برنامه را به یک بسته‌ی اندروید (APK یا AAB) تبدیل کنیم.
+این کار با ابزار <b>Buildozer</b> انجام می‌شود که خودش از <b>python-for-android</b> استفاده می‌کند. مراحل در شکل زیر آمده است:
+</p>
+<svg class="diagram" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96ab"/></marker></defs>
+  <g font-size="14" text-anchor="middle">
+    <rect x="590" y="30" width="120" height="70" rx="12" fill="#0b0f17"/><text x="650" y="60" fill="#fff" font-weight="700" direction="ltr">main.py</text><text x="650" y="84" fill="#9fb0c8" font-size="11">کد برنامه‌ی Kivy</text>
+    <rect x="445" y="30" width="120" height="70" rx="12" fill="#2457c5"/><text x="505" y="60" fill="#fff" font-weight="700" direction="ltr">Buildozer</text><text x="505" y="84" fill="#dbe6ff" font-size="11" direction="ltr">buildozer.spec</text>
+    <rect x="300" y="30" width="120" height="70" rx="12" fill="#14907f"/><text x="360" y="60" fill="#fff" font-weight="700" font-size="12" direction="ltr">python-for-android</text><text x="360" y="84" fill="#d5fbf5" font-size="11">کامپایل پایتون و کتابخانه‌ها</text>
+    <rect x="155" y="30" width="120" height="70" rx="12" fill="#c98a07"/><text x="215" y="60" fill="#fff" font-weight="700" direction="ltr">APK / AAB</text><text x="215" y="84" fill="#fff4d6" font-size="11">بسته‌ی نهایی اندروید</text>
+    <rect x="10" y="30" width="120" height="70" rx="12" fill="#e9eef6"/><text x="70" y="60" fill="#0f1b33" font-weight="700">گوشی</text><text x="70" y="84" fill="#5d6779" font-size="11">نصب و اجرا</text>
+  </g>
+  <g stroke="#8a96ab" stroke-width="2.2" marker-end="url(#ar)">
+    <line x1="588" y1="65" x2="569" y2="65"/><line x1="443" y1="65" x2="424" y2="65"/><line x1="298" y1="65" x2="279" y2="65"/><line x1="153" y1="65" x2="134" y2="65"/>
+  </g>
+  <text x="360" y="135" text-anchor="middle" font-size="12" fill="#5d6779">Buildozer روی لینوکس یا مک اجرا می‌شود؛ در ویندوز از WSL استفاده می‌کنیم</text>
+</svg>
+<p>
+همه‌ی تنظیمات برنامه، مثل نام برنامه، کتابخانه‌های مورد نیاز و مجوزها، در فایل <code>buildozer.spec</code> نوشته می‌شود.
+Buildozer با خواندن این فایل، پایتون و همه‌ی کتابخانه‌ها را برای پردازنده‌ی گوشی (ARM) کامپایل می‌کند و در یک APK قرار می‌دهد.
+فایل spec پروژه‌ی ما در فصل ۷ توضیح داده شده است.
+</p>
+
+<h2>۲-۳. سه راه دسترسی به سخت‌افزار</h2>
+<p>
+هر سخت‌افزار در اندروید API جاوای مخصوص خودش را دارد. از پایتون سه راه برای رسیدن به این APIها وجود دارد:
+</p>
+<table>
+  <thead><tr><th style="width:22%">روش</th><th>توضیح</th><th style="width:28%">استفاده در لنزیاب</th></tr></thead>
+  <tr><td><b>Plyer</b></td><td>یک رابط ساده و یکسان برای GPS، دوربین، شتاب‌سنج، لرزش و … روی همه‌ی سیستم‌عامل‌ها</td><td>GPS و لرزش هنگام عکس گرفتن</td></tr>
+  <tr><td><b>Pyjnius</b></td><td>فراخوانی مستقیم کلاس‌های جاوا و API اندروید از داخل پایتون</td><td>باز کردن نقشه با <code>Intent</code></td></tr>
+  <tr><td><b>کتابخانه‌های تخصصی</b></td><td>مثل Camera4Kivy برای دوربین پیشرفته یا OpenCV برای پردازش تصویر</td><td>استفاده نشده (برای ساده ماندن)</td></tr>
+</table>
+<div class="tip">
+<b>قاعده‌ی کلی ارائه:</b> اول Plyer را امتحان کنید؛ اگر قابلیتی را نداشت سراغ Pyjnius بروید. ما هم همین کار را کردیم: GPS
+با Plyer انجام شده و فقط برای باز کردن لینک نقشه روی اندروید از Pyjnius استفاده کرده‌ایم. برای دوربین هم ویجت داخلی
+<code>Camera</code> خود Kivy کافی بود.
+</div>
+
+<h2>۲-۴. مجوزها (Permissions) در اندروید</h2>
+<p>
+برنامه‌ی اندروید بدون مجوز حق دسترسی به دوربین و موقعیت را ندارد. از اندروید ۶ به بعد، اعلام مجوز در فایل Manifest کافی
+نیست و برنامه باید <b>در زمان اجرا</b> هم از کاربر اجازه بگیرد. کاربر می‌تواند درخواست را رد کند و برنامه باید این حالت را
+درست مدیریت کند. چرخه‌ی کامل مجوز در شکل زیر آمده است:
+</p>
+<svg class="diagram" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn">
+  <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96ab"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+    <rect x="575" y="45" width="135" height="66" rx="12" fill="#0b0f17"/><text x="642" y="73" fill="#fff" font-weight="700">اعلام مجوز</text><text x="642" y="95" fill="#9fb0c8" font-size="11" direction="ltr">buildozer.spec</text>
+    <rect x="410" y="45" width="135" height="66" rx="12" fill="#2457c5"/><text x="477" y="73" fill="#fff" font-weight="700">درخواست</text><text x="477" y="95" fill="#dbe6ff" font-size="11">پنجره‌ی مجوز در زمان اجرا</text>
+    <rect x="245" y="45" width="135" height="66" rx="12" fill="#c98a07"/><text x="312" y="73" fill="#fff" font-weight="700">پاسخ کاربر</text><text x="312" y="95" fill="#fff4d6" font-size="11">مجاز یا رد</text>
+    <rect x="20" y="10" width="190" height="60" rx="12" fill="#14907f"/><text x="115" y="36" fill="#fff" font-weight="700">مجاز ← استفاده</text><text x="115" y="56" fill="#d5fbf5" font-size="11">شروع دوربین و GPS</text>
+    <rect x="20" y="90" width="190" height="60" rx="12" fill="#b8323a"/><text x="115" y="116" fill="#fff" font-weight="700">رد ← مدیریت خطا</text><text x="115" y="136" fill="#ffe0e2" font-size="11">پیام مناسب و نمایش وضعیت</text>
+  </g>
+  <g stroke="#8a96ab" stroke-width="2.2" fill="none" marker-end="url(#ar2)">
+    <line x1="573" y1="78" x2="549" y2="78"/><line x1="408" y1="78" x2="384" y2="78"/>
+    <path d="M243,70 L214,45"/><path d="M243,88 L214,113"/>
+  </g>
+</svg>
+<p>
+مجوزهای مورد نیاز لنزیاب چهار مورد است: <code>CAMERA</code> برای دوربین، <code>ACCESS_FINE_LOCATION</code> برای موقعیت دقیق (ماهواره)،
+<code>ACCESS_COARSE_LOCATION</code> برای موقعیت تقریبی (شبکه) و <code>VIBRATE</code> برای لرزش کوتاه هنگام عکس گرفتن. سه مورد
+اول از نوع «خطرناک» هستند و باید در زمان اجرا درخواست شوند. کد درخواست مجوز در برنامه این است:
+</p>
+<pre><span class="k">def</span> <span class="f">on_start</span>(self):
+    <span class="k">if</span> platform == <span class="s">"android"</span>:
+        <span class="k">from</span> android.permissions <span class="k">import</span> Permission, request_permissions
+        request_permissions([Permission.CAMERA,
+                             Permission.ACCESS_FINE_LOCATION,
+                             Permission.ACCESS_COARSE_LOCATION],
+                            self._on_permissions)     <span class="c"># <bdi>تابعی که بعد از جواب کاربر صدا زده می‌شود</bdi></span>
+    <span class="k">else</span>:
+        self.camera_screen.start_camera()           <span class="c"># <bdi>روی کامپیوتر مجوز لازم نیست</bdi></span>
+        self.gps.start()</pre>
+<p>
+نکته‌ی مهم این است که دوربین و GPS را <b>قبل از گرفتن جواب کاربر</b> شروع نمی‌کنیم. اگر دوربین بدون مجوز باز شود برنامه
+بسته می‌شود (یکی از خطاهای رایج اسلاید ۲۲). برای همین ساخت دوربین و شروع GPS داخل تابع <code>_on_permissions</code> انجام
+می‌شود که در فصل ۶ توضیح داده شده است.
+</p>
+
+<!-- ======================= فصل ۳ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۳</span>موقعیت‌یابی با GPS</h1>
+
+<h2>۳-۱. GPS چطور کار می‌کند؟</h2>
+<p>
+گوشی برای پیدا کردن موقعیت از چند منبع استفاده می‌کند. هر منبع مزایا و معایب خودش را دارد:
+</p>
+<table>
+  <thead><tr><th style="width:24%">منبع</th><th>مزیت</th><th>عیب</th></tr></thead>
+  <tr><td><b>ماهواره (GNSS)</b></td><td>دقیق‌ترین روش (چند متر)</td><td>فضای باز لازم است، شروع آن کند است و باتری بیشتری مصرف می‌کند</td></tr>
+  <tr><td><b>شبکه و وای‌فای</b></td><td>سریع است و داخل ساختمان هم کار می‌کند</td><td>دقت کمتر (ده‌ها تا صدها متر)</td></tr>
+  <tr><td><b>ترکیبی</b></td><td>از هر دو منبع با هم استفاده می‌کند</td><td>به سرویس‌های گوشی وابسته است</td></tr>
+</table>
+<p>
+مجوز <code>ACCESS_FINE_LOCATION</code> اجازه‌ی استفاده از ماهواره و مجوز <code>ACCESS_COARSE_LOCATION</code> اجازه‌ی موقعیت تقریبی
+از شبکه را می‌دهد. در هر گزارش موقعیت، عرض جغرافیایی (<code>lat</code>) و طول جغرافیایی (<code>lon</code>) همیشه وجود دارد؛ ولی
+سرعت، جهت حرکت و ارتفاع فقط وقتی هستند که دستگاه از آن‌ها پشتیبانی کند.
+</p>
+
+<h2>۳-۲. مراحل کار با GPS در Kivy</h2>
+<p>کار با GPS از طریق Plyer پنج مرحله دارد که در لنزیاب دقیقاً به همین ترتیب پیاده شده است:</p>
+<svg class="diagram" viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn">
+  <defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96ab"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+    <rect x="600" y="20" width="110" height="74" rx="12" fill="#0b0f17"/><text x="655" y="50" fill="#fff" font-weight="700">۱. مجوز</text><text x="655" y="73" fill="#9fb0c8" font-size="10.5">spec و زمان اجرا</text>
+    <rect x="455" y="20" width="110" height="74" rx="12" fill="#2457c5"/><text x="510" y="50" fill="#fff" font-weight="700" direction="ltr">2. configure</text><text x="510" y="73" fill="#dbe6ff" font-size="10.5">تعیین on_location</text>
+    <rect x="310" y="20" width="110" height="74" rx="12" fill="#14907f"/><text x="365" y="50" fill="#fff" font-weight="700" direction="ltr">3. start</text><text x="365" y="73" fill="#d5fbf5" font-size="10.5">minTime و minDistance</text>
+    <rect x="165" y="20" width="110" height="74" rx="12" fill="#c98a07"/><text x="220" y="50" fill="#fff" font-weight="700">۴. دریافت</text><text x="220" y="73" fill="#fff4d6" font-size="10.5">نمایش در رابط کاربری</text>
+    <rect x="20" y="20" width="110" height="74" rx="12" fill="#b8323a"/><text x="75" y="50" fill="#fff" font-weight="700" direction="ltr">5. stop</text><text x="75" y="73" fill="#ffe0e2" font-size="10.5">توقف در on_pause</text>
+  </g>
+  <g stroke="#8a96ab" stroke-width="2.2" marker-end="url(#ar3)">
+    <line x1="598" y1="57" x2="569" y2="57"/><line x1="453" y1="57" x2="424" y2="57"/><line x1="308" y1="57" x2="279" y2="57"/><line x1="163" y1="57" x2="134" y2="57"/>
+  </g>
+</svg>
+<ul>
+  <li><b>configure:</b> تابعی که هر بار موقعیت جدید رسید صدا زده می‌شود (<code>on_location</code>) و تابع وضعیت (<code>on_status</code>) را معرفی می‌کنیم.</li>
+  <li><b>start:</b> دو عدد می‌گیرد: <code>minTime</code> کمترین فاصله‌ی زمانی بین دو گزارش به میلی‌ثانیه و <code>minDistance</code> کمترین جابه‌جایی برای گزارش جدید به متر. ما <code>minTime=1000</code> و <code>minDistance=1</code> گذاشته‌ایم؛ یعنی حداکثر هر یک ثانیه یک گزارش.</li>
+  <li><b>stop:</b> وقتی برنامه به پس‌زمینه می‌رود GPS را متوقف می‌کنیم تا باتری مصرف نشود و در <code>on_resume</code> دوباره شروع می‌کنیم.</li>
+</ul>
+
+<h2>۳-۳. اطلاعاتی که از GPS می‌گیریم</h2>
+<p>
+تابع <code>on_location</code> اطلاعات را به‌صورت آرگومان‌های کلیدی (<code>**kw</code>) دریافت می‌کند. روی اندروید این کلیدها ارسال
+می‌شوند و لنزیاب همه را نمایش می‌دهد:
+</p>
+<table>
+  <thead><tr><th style="width:20%">کلید</th><th style="width:22%">واحد</th><th>توضیح و محل نمایش در برنامه</th></tr></thead>
+  <tr><td><code>lat</code></td><td>درجه</td><td>عرض جغرافیایی؛ همیشه هست. در نوار بالا، پنل GPS و مهر عکس</td></tr>
+  <tr><td><code>lon</code></td><td>درجه</td><td>طول جغرافیایی؛ همیشه هست. در نوار بالا، پنل GPS و مهر عکس</td></tr>
+  <tr><td><code>accuracy</code></td><td>متر</td><td>شعاع خطای تقریبی؛ هر چه کمتر بهتر. در نوار بالا با عنوان «دقت»</td></tr>
+  <tr><td><code>altitude</code></td><td>متر</td><td>ارتفاع از سطح دریا؛ در پنل GPS</td></tr>
+  <tr><td><code>speed</code></td><td>متر بر ثانیه</td><td>سرعت حرکت؛ در پنل GPS</td></tr>
+  <tr><td><code>bearing</code></td><td>درجه</td><td>جهت حرکت نسبت به شمال؛ ذخیره می‌شود</td></tr>
+</table>
+<div class="note">
+<b>نکته‌ی اسلاید ۱۵:</b> فقط <code>lat</code> و <code>lon</code> تضمین شده‌اند. برای همین در کد بقیه را با <code>kw.get("speed")</code>
+می‌خوانیم، نه با <code>kw["speed"]</code>؛ اگر دستگاهی سرعت را نفرستد، به جای خطا مقدار <code>None</code> برمی‌گردد و برنامه خط تیره (—) نمایش می‌دهد.
+</div>
+
+<h2>۳-۴. نکات مهم در استفاده از GPS</h2>
+<ul>
+  <li><b>ترد جداگانه:</b> تابع <code>on_location</code> از یک ترد دیگر (ترد جاوا) صدا زده می‌شود، ولی تغییر رابط کاربری Kivy فقط از ترد اصلی مجاز است. برای همین روی این تابع دکوراتور <code>@mainthread</code> گذاشته‌ایم.</li>
+  <li><b>مصرف باتری:</b> هر چه <code>minTime</code> و <code>minDistance</code> کوچک‌تر باشند، باتری بیشتری مصرف می‌شود. برای برنامه‌ی دوربین یک ثانیه کافی است.</li>
+  <li><b>روی کامپیوتر GPS وجود ندارد:</b> Plyer روی ویندوز پیاده‌سازی GPS ندارد و خطای <code>NotImplementedError</code> می‌دهد. ما این خطا را می‌گیریم و به حالت شبیه‌سازی می‌رویم تا بتوانیم برنامه را روی کامپیوتر تست کنیم.</li>
+  <li><b>سرویس موقعیت خاموش:</b> اگر کاربر Location گوشی را خاموش کرده باشد، <code>on_status</code> پیام <code>provider-disabled</code> می‌فرستد و برنامه در پنل GPS می‌نویسد «سرویس موقعیت گوشی خاموش است».</li>
+</ul>
+
+<!-- ======================= فصل ۴ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۴</span>دوربین در Kivy</h1>
+
+<h2>۴-۱. ویجت Camera</h2>
+<p>
+Kivy یک ویجت آماده به نام <code>Camera</code> در ماژول <code>kivy.uix.camera</code> دارد که پیش‌نمایش زنده‌ی دوربین را نشان می‌دهد.
+این ویجت در واقع یک <code>Image</code> است که تصویر آن مدام از دوربین به‌روز می‌شود. سه ویژگی مهم آن این‌ها هستند:
+</p>
+<table>
+  <thead><tr><th style="width:22%">ویژگی</th><th>توضیح</th><th style="width:30%">مقدار در لنزیاب</th></tr></thead>
+  <tr><td><code>play</code></td><td>روشن یا خاموش بودن پیش‌نمایش</td><td><code>True</code>؛ در <code>on_pause</code> برابر <code>False</code></td></tr>
+  <tr><td><code>index</code></td><td>شماره‌ی دوربین؛ معمولاً ۰ دوربین عقب و ۱ دوربین جلو</td><td>با دکمه‌ی جابه‌جایی بین ۰ و ۱ عوض می‌شود</td></tr>
+  <tr><td><code>resolution</code></td><td>وضوح درخواستی؛ ممکن است دستگاه رعایت نکند</td><td><code>(640, 480)</code></td></tr>
+  <tr><td><code>fit_mode</code></td><td>نحوه‌ی جا دادن تصویر در ویجت (از Kivy ۲٫۲)</td><td><code>"cover"</code> برای پر کردن کادر</td></tr>
+</table>
+<p>
+برای شروع پیش‌نمایش در اندروید حتماً باید مجوز <code>CAMERA</code> گرفته شده باشد. همچنین در بعضی گوشی‌ها تصویر پیش‌نمایش
+۹۰ درجه چرخیده است. لنزیاب برای این مشکل دکمه‌ی «چرخش» دارد که با دستور <code>Rotate</code> در <code>canvas</code> تصویر را می‌چرخاند.
+</p>
+
+<h2>۴-۲. دو روش گرفتن عکس</h2>
+<p>در ارائه دو روش برای گرفتن عکس معرفی شد. جدول زیر آن‌ها را مقایسه می‌کند:</p>
+<table>
+  <thead><tr><th style="width:20%"></th><th>ذخیره‌ی پیش‌نمایش (<span class="en" style="color:#fff">export_to_png</span>)</th><th>دوربین گوشی (<span class="en" style="color:#fff">plyer.camera</span>)</th></tr></thead>
+  <tr><td><b>روش کار</b></td><td>تصویر فعلی ویجت داخل برنامه ذخیره می‌شود</td><td>برنامه‌ی دوربین خود گوشی باز می‌شود</td></tr>
+  <tr><td><b>کیفیت</b></td><td>به اندازه‌ی کیفیت پیش‌نمایش</td><td>کیفیت کامل حسگر دوربین</td></tr>
+  <tr><td><b>کنترل ظاهر</b></td><td>کامل؛ فیلتر، مهر و رابط مخصوص خودمان</td><td>کم؛ ظاهر دست برنامه‌ی گوشی است</td></tr>
+  <tr><td><b>پشتیبانی</b></td><td>هر جا ویجت Camera کار کند</td><td>فقط اندروید و iOS</td></tr>
+</table>
+<p>
+ما روش اول را انتخاب کردیم، چون می‌خواستیم فیلترها و مهر مکان و زمان <b>روی خود عکس</b> ذخیره شوند و رابط کاربری کاملاً
+در اختیار خودمان باشد. به جای <code>export_to_png</code> از نسخه‌ی پایه‌ی آن یعنی <code>export_as_image</code> استفاده کرده‌ایم تا قبل از
+ذخیره بتوانیم پیکسل‌ها را اصلاح کنیم (توضیح در بخش ۶-۶). عکس‌ها در <code>user_data_dir</code> ذخیره می‌شوند که همیشه قابل
+نوشتن است و به مجوز حافظه نیاز ندارد.
+</p>
+
+<h2>۴-۳. فیلترها با EffectWidget</h2>
+<p>
+Kivy ویجتی به نام <code>EffectWidget</code> دارد که فرزندانش را اول داخل یک بافت (FBO) رسم می‌کند و بعد یک یا چند <b>شیدر GLSL</b>
+روی آن اجرا می‌کند. چون پردازش روی کارت گرافیک انجام می‌شود، فیلتر حتی روی پیش‌نمایش زنده هم بدون کندی اعمال می‌شود.
+ما ویجت دوربین را داخل یک <code>EffectWidget</code> گذاشته‌ایم و با عوض کردن فهرست <code>effects</code> فیلتر را تغییر می‌دهیم.
+</p>
+<table>
+  <thead><tr><th style="width:20%">فیلتر</th><th style="width:30%">افکت</th><th>نحوه‌ی کار</th></tr></thead>
+  <tr><td>عادی</td><td>—</td><td>بدون افکت</td></tr>
+  <tr><td>سیاه‌وسفید</td><td><code>MonochromeEffect</code></td><td>افکت آماده‌ی Kivy؛ میانگین وزنی سه رنگ</td></tr>
+  <tr><td>قدیمی</td><td><code>SepiaEffect</code> (خودمان)</td><td>ماتریس رنگ سپیا با شیدر GLSL</td></tr>
+  <tr><td>سرد</td><td><code>CoolEffect</code> (خودمان)</td><td>کم کردن قرمز و زیاد کردن آبی</td></tr>
+  <tr><td>نگاتیو</td><td><code>InvertEffect</code></td><td>افکت آماده‌ی Kivy؛ هر رنگ را از ۱ کم می‌کند</td></tr>
+  <tr><td>پیکسلی</td><td><code>PixelateEffect</code></td><td>افکت آماده‌ی Kivy با اندازه‌ی پیکسل ۸</td></tr>
+</table>
+<figure>
+  <img src="images/filters_photos.png" style="width:128mm;border-radius:8px" alt="">
+  <figcaption>شکل ۴-۱. عکس‌هایی که با لنزیاب و شش فیلتر ذخیره شده‌اند. ردیف بالا از چپ: عادی، قدیمی، سیاه‌وسفید — ردیف پایین از چپ: سرد، پیکسلی، نگاتیو</figcaption>
+</figure>
+
+<!-- ======================= فصل ۵ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۵</span>آشنایی با برنامه‌ی لنزیاب</h1>
+<p>
+لنزیاب چهار صفحه دارد: <b>دوربین</b> (صفحه‌ی اصلی)، <b>گالری</b>، <b>نمایش عکس</b> و <b>راهنما</b>. جابه‌جایی بین صفحه‌ها با
+<code>ScreenManager</code> و انیمیشن محو شدن (<code>FadeTransition</code>) انجام می‌شود. رنگ‌بندی برنامه هماهنگ با اسلایدهای
+ارائه انتخاب شده است: زمینه‌ی تیره با سه رنگ آبی، فیروزه‌ای و زرد. تصاویر این فصل از اجرای واقعی برنامه روی کامپیوتر
+گرفته شده‌اند؛ چون کامپیوتر دوربین نداشت، برنامه به‌طور خودکار «دوربین نمایشی» (یک منظره‌ی متحرک) را نشان می‌دهد.
+</p>
+
+<h2>۵-۱. صفحه‌ی اصلی دوربین</h2>
+<div class="side">
+  <figure class="fr"><img class="shot" src="images/01_camera.png" style="width:41mm" alt=""><figcaption>شکل ۵-۱. صفحه‌ی اصلی</figcaption></figure>
+  <div class="text">
+    <p>صفحه‌ی اصلی از بالا به پایین این بخش‌ها را دارد:</p>
+    <ol>
+      <li><b>نوار GPS:</b> مختصات زنده و دقت موقعیت. نقطه‌ی رنگی سمت راست وضعیت را نشان می‌دهد: فیروزه‌ای یعنی GPS واقعی، زرد یعنی در انتظار یا شبیه‌سازی و قرمز یعنی مجوز داده نشده. نقطه با انیمیشن چشمک می‌زند. با لمس این نوار، پنل جزئیات GPS باز می‌شود.</li>
+      <li><b>دکمه‌ی «؟»:</b> رفتن به صفحه‌ی راهنما.</li>
+      <li><b>نوار ابزار:</b> چهار دکمه‌ی تایمر، خطوط، مهر مکان و چرخش. دکمه‌های فعال رنگی می‌شوند.</li>
+      <li><b>کادر تصویر:</b> پیش‌نمایش دوربین. نوار پایین آن «مهر» است: تاریخ و ساعت شمسی و مختصات که روی عکس هم ذخیره می‌شود.</li>
+      <li><b>نوار فیلترها:</b> شش دکمه که به‌صورت افقی اسکرول می‌شوند. فیلتر انتخاب‌شده آبی است.</li>
+      <li><b>نوار پایین:</b> عکس کوچکِ آخرین عکس (رفتن به گالری)، دکمه‌ی سفید بزرگ برای عکس گرفتن و دکمه‌ی جابه‌جایی دوربین.</li>
+    </ol>
+    <p>با زدن دکمه‌ی عکس، یک فلش سفید روی کادر ظاهر و محو می‌شود، عکس کوچک پایین صفحه با انیمیشن به‌روز می‌شود و پیام «عکس ذخیره شد» نمایش داده می‌شود. روی گوشی، دستگاه هم یک لرزش کوتاه دارد.</p>
+  </div>
+</div>
+
+<h2>۵-۲. فیلترها و خطوط راهنما</h2>
+<div class="side">
+  <figure class="fl"><img class="shot" src="images/02_filter_grid.png" style="width:41mm" alt=""><figcaption>شکل ۵-۲. فیلتر قدیمی و خطوط راهنما</figcaption></figure>
+  <div class="text">
+    <p>
+    با لمس هر فیلتر، پیش‌نمایش فوراً تغییر می‌کند و عکسی که گرفته می‌شود هم همان فیلتر را دارد (شکل ۴-۱). در شکل روبه‌رو فیلتر
+    «قدیمی» انتخاب شده و رنگ‌ها قهوه‌ای و گرم شده‌اند.
+    </p>
+    <p>
+    دکمه‌ی <b>خطوط</b> دو خط افقی و دو خط عمودی روی کادر رسم می‌کند و تصویر را به نه قسمت تقسیم می‌کند. طبق «قانون یک‌سوم» در
+    عکاسی، اگر سوژه روی محل برخورد این خطوط باشد عکس متعادل‌تر به نظر می‌رسد. این خطوط فقط برای کمک به کادربندی هستند و
+    <b>در عکس ذخیره نمی‌شوند</b>؛ چون ویجت آن‌ها خارج از ناحیه‌ای است که از آن عکس می‌گیریم.
+    </p>
+    <p>
+    دکمه‌ی <b>مهر مکان</b> نوار تاریخ و مختصات پایین کادر را روشن یا خاموش می‌کند. وقتی خاموش باشد عکس بدون مهر ذخیره می‌شود،
+    ولی مختصات همچنان در اطلاعات عکس (فایل JSON) ثبت می‌شود.
+    </p>
+  </div>
+</div>
+
+<h2>۵-۳. تایمر و دوربین جلو</h2>
+<div class="side">
+  <figure class="fr"><img class="shot" src="images/03_night_timer.png" style="width:41mm" alt=""><figcaption>شکل ۵-۳. شمارش معکوس تایمر</figcaption></figure>
+  <div class="text">
+    <p>
+    دکمه‌ی <b>تایمر</b> با هر بار لمس بین سه حالت «خاموش»، «۳ ثانیه» و «۱۰ ثانیه» می‌چرخد و وقتی روشن باشد زرد می‌شود.
+    اگر تایمر روشن باشد، با زدن دکمه‌ی عکس شمارش معکوس شروع می‌شود: عدد بزرگی وسط کادر نمایش داده می‌شود که هر ثانیه
+    با انیمیشن کوچک می‌شود، رنگ وسط دکمه‌ی عکس قرمز می‌شود و یک حلقه‌ی زرد دور دکمه پیشرفت زمان را نشان می‌دهد.
+    زدن دوباره‌ی دکمه در حین شمارش، تایمر را لغو می‌کند.
+    </p>
+    <p>
+    دکمه‌ی <b>جابه‌جایی دوربین</b> (دو فلش چرخان) شماره‌ی دوربین را بین ۰ و ۱ عوض می‌کند. اگر دستگاه دوربین دومی نداشته
+    باشد، پیام «دوربین دیگری پیدا نشد» نمایش داده می‌شود و دوربین قبلی دوباره روشن می‌شود. در حالت نمایشی، دوربین
+    جلو یک منظره‌ی شب با ماه و ستاره‌های چشمک‌زن است (شکل روبه‌رو).
+    </p>
+  </div>
+</div>
+
+<h2>۵-۴. پنل جزئیات GPS</h2>
+<div class="side">
+  <figure class="fl"><img class="shot" src="images/04_gps_panel.png" style="width:41mm" alt=""><figcaption>شکل ۵-۴. پنل GPS و مسیر حرکت</figcaption></figure>
+  <div class="text">
+    <p>
+    با لمس نوار GPS در بالای صفحه، پنلی با انیمیشن ظاهر می‌شود که همه‌ی اطلاعات موقعیت را نشان می‌دهد:
+    </p>
+    <ul>
+      <li><b>وضعیت:</b> مثلاً «GPS فعال است»، «در انتظار ماهواره…» یا «شبیه‌سازی (این دستگاه GPS ندارد)».</li>
+      <li><b>شش خانه‌ی اطلاعات:</b> عرض و طول جغرافیایی با شش رقم اعشار، دقت، ارتفاع، سرعت و تعداد گزارش‌هایی که تا الان رسیده است.</li>
+      <li><b>مسیر حرکت:</b> چهل موقعیت آخر به شکل یک خط درخشان فیروزه‌ای رسم می‌شود و نقطه‌ی زرد موقعیت فعلی است. این نمودار با <code>Line</code> روی <code>canvas</code> رسم شده و خودش را با بازه‌ی مختصات تنظیم می‌کند.</li>
+    </ul>
+    <p>
+    با لمس دوباره‌ی نوار GPS پنل بسته می‌شود. در شکل روبه‌رو برنامه روی کامپیوتر اجرا شده و موقعیت در حال شبیه‌سازی است؛
+    موقعیت نمایشی روی یک دایره‌ی کوچک اطراف میدان آزادی تهران حرکت می‌کند تا رسم مسیر هم قابل دیدن باشد.
+    </p>
+  </div>
+</div>
+
+<h2>۵-۵. چرخش پیش‌نمایش</h2>
+<div class="side">
+  <figure class="fr"><img class="shot" src="images/10_rotate.png" style="width:41mm" alt=""><figcaption>شکل ۵-۵. پیش‌نمایش با ۲۷۰ درجه چرخش</figcaption></figure>
+  <div class="text">
+    <p>
+    در اسلاید ۱۷ ارائه گفتیم که «گاهی پیش‌نمایش در اندروید چرخیده است و باید اصلاح شود». علت این است که حسگر دوربین
+    بیشتر گوشی‌ها به‌صورت افقی نصب شده، ولی برنامه به‌صورت عمودی اجرا می‌شود. دکمه‌ی <b>چرخش</b> هر بار پیش‌نمایش را ۹۰ درجه
+    می‌چرخاند و زاویه را در یک پیام نشان می‌دهد.
+    </p>
+    <p>
+    برای این کار قبل از رسم ویجت دوربین دستور <code>Rotate</code> را در <code>canvas.before</code> و بعد از آن <code>PopMatrix</code> را
+    در <code>canvas.after</code> گذاشته‌ایم. وقتی زاویه ۹۰ یا ۲۷۰ درجه است، طول و عرض ویجت دوربین جابه‌جا می‌شود تا تصویر
+    چرخیده کل کادر را بپوشاند. چون چرخش داخل ناحیه‌ی عکس است، عکس ذخیره‌شده هم چرخیده و درست خواهد بود.
+    </p>
+  </div>
+</div>
+
+<h2>۵-۶. گالری و نمایش عکس</h2>
+<p>
+با لمس عکس کوچک پایین صفحه، <b>گالری</b> باز می‌شود. عکس‌ها در یک جدول سه‌ستونی، جدیدترین اول، نمایش داده می‌شوند و
+تعداد کل در بالای صفحه نوشته شده است. هر عکس کوچک وسط تصویر را به شکل مربع برش می‌دهد (با تابع <code>get_region</code>
+روی بافت تصویر). اگر هنوز عکسی گرفته نشده باشد، پیام «هنوز عکسی نگرفته‌اید» نمایش داده می‌شود.
+</p>
+<p>
+با لمس هر عکس، صفحه‌ی <b>نمایش عکس</b> باز می‌شود که عکس را بزرگ نشان می‌دهد و زیر آن اطلاعات عکس را می‌نویسد: تاریخ و
+ساعت شمسی، مختصات محل عکس (اگر موقعیت شبیه‌سازی‌شده باشد این موضوع هم نوشته می‌شود)، فیلتر، دوربین جلو یا عقب و نام
+فایل. دو دکمه هم دارد: <b>نمایش روی نقشه</b> که مختصات را در سایت OpenStreetMap باز می‌کند و <b>حذف</b> که قبل از حذف با یک
+پنجره‌ی <code>Popup</code> از کاربر تأیید می‌گیرد.
+</p>
+<div class="row">
+  <figure><img class="shot" src="images/06_gallery.png" style="width:42mm" alt=""><figcaption>شکل ۵-۶. گالری عکس‌ها</figcaption></figure>
+  <figure><img class="shot" src="images/07_viewer.png" style="width:42mm" alt=""><figcaption>شکل ۵-۷. نمایش عکس و اطلاعات آن</figcaption></figure>
+  <figure><img class="shot" src="images/08_delete.png" style="width:42mm" alt=""><figcaption>شکل ۵-۸. تأیید حذف عکس</figcaption></figure>
+</div>
+
+<h2>۵-۷. صفحه‌ی راهنما</h2>
+<div class="side">
+  <figure class="fl"><img class="shot" src="images/09_help.png" style="width:41mm" alt=""><figcaption>شکل ۵-۹. صفحه‌ی راهنما</figcaption></figure>
+  <div class="text">
+    <p>
+    با دکمه‌ی «؟» در بالای صفحه‌ی اصلی، صفحه‌ی راهنما باز می‌شود که همه‌ی قابلیت‌های برنامه را در قالب کارت‌هایی با
+    یک نوار رنگی توضیح می‌دهد. این صفحه با <code>ScrollView</code> ساخته شده تا روی گوشی‌های کوچک هم کامل دیده شود.
+    </p>
+    <p>
+    در همه‌ی صفحه‌ها به جز صفحه‌ی اصلی، دکمه‌ی «بازگشت» بالای صفحه وجود دارد. علاوه بر این، دکمه‌ی بازگشت خود گوشی اندروید
+    (یا کلید Esc روی کامپیوتر) هم کار می‌کند: از صفحه‌ی نمایش عکس به گالری و از بقیه‌ی صفحه‌ها به صفحه‌ی دوربین برمی‌گردد.
+    این کار با گوش دادن به رویداد <code>on_keyboard</code> پنجره و کد کلید ۲۷ انجام شده است.
+    </p>
+    <div class="tip">
+    همه‌ی متن‌های فارسی برنامه با فونت <b>وزیر</b> نوشته شده‌اند. چون Kivy به‌تنهایی حروف فارسی را به هم نمی‌چسباند و
+    راست‌به‌چپ نمی‌نویسد، هر متن قبل از نمایش از تابع <code>fa()</code> عبور می‌کند (بخش ۶-۸).
+    </div>
+  </div>
+</div>
+
+<!-- ======================= فصل ۶ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۶</span>ساختار و توضیح کد</h1>
+
+<h2>۶-۱. نمای کلی برنامه</h2>
+<p>
+همه‌ی کد در فایل <code>main.py</code> (حدود ۱۳۵۰ خط همراه با توضیحات) است و از چند کلاس تشکیل شده است. کلاس اصلی <code>LenzyabApp</code> صفحه‌ها
+را می‌سازد، مجوزها را درخواست می‌کند، چرخه‌ی عمر برنامه را مدیریت می‌کند و ذخیره‌ی عکس‌ها را بر عهده دارد. شکل زیر رابطه‌ی
+بخش‌های اصلی را نشان می‌دهد:
+</p>
+<svg class="diagram" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn">
+  <g font-size="13" text-anchor="middle">
+    <rect x="250" y="8" width="220" height="50" rx="12" fill="#0b0f17"/><text x="360" y="30" fill="#fff" font-weight="700" direction="ltr">LenzyabApp</text><text x="360" y="48" fill="#9fb0c8" font-size="11">مجوزها، چرخه‌ی عمر، ذخیره‌ی عکس‌ها</text>
+    <rect x="530" y="8" width="180" height="50" rx="12" fill="#c98a07"/><text x="620" y="30" fill="#fff" font-weight="700" direction="ltr">GpsService</text><text x="620" y="48" fill="#fff4d6" font-size="11">Plyer یا شبیه‌سازی</text>
+    <rect x="10" y="8" width="180" height="50" rx="12" fill="#e9eef6"/><text x="100" y="30" fill="#0f1b33" font-weight="700">فایل‌ها</text><text x="100" y="48" fill="#5d6779" font-size="11" direction="ltr">photos/*.png + photos.json</text>
+    <rect x="250" y="88" width="220" height="40" rx="10" fill="#2457c5"/><text x="360" y="113" fill="#fff" font-weight="700" direction="ltr">ScreenManager</text>
+    <rect x="540" y="160" width="170" height="44" rx="10" fill="#14907f"/><text x="625" y="187" fill="#fff" font-weight="700" direction="ltr">CameraScreen</text>
+    <rect x="365" y="160" width="160" height="44" rx="10" fill="#3a6fd8"/><text x="445" y="187" fill="#fff" font-weight="700" direction="ltr">GalleryScreen</text>
+    <rect x="195" y="160" width="160" height="44" rx="10" fill="#3a6fd8"/><text x="275" y="187" fill="#fff" font-weight="700" direction="ltr">ViewerScreen</text>
+    <rect x="25" y="160" width="160" height="44" rx="10" fill="#3a6fd8"/><text x="105" y="187" fill="#fff" font-weight="700" direction="ltr">HelpScreen</text>
+    <rect x="365" y="236" width="345" height="56" rx="10" fill="#e9fbf8" stroke="#14907f"/><text x="537" y="258" fill="#0f1b33" font-size="12" direction="ltr">viewport → EffectWidget → Camera / DemoCamera + stamp</text><text x="537" y="280" fill="#5d6779" font-size="11" direction="ltr">ShutterButton · Thumb · GridOverlay · TrackView</text>
+    <rect x="25" y="236" width="330" height="56" rx="10" fill="#f1f4fa" stroke="#3a6fd8"/><text x="190" y="258" fill="#0f1b33" font-size="12">ویجت‌های مشترک</text><text x="190" y="280" fill="#5d6779" font-size="11" direction="ltr">RoundButton · Panel · Thumb · header_bar</text>
+  </g>
+  <g stroke="#8a96ab" stroke-width="2" fill="none">
+    <line x1="360" y1="58" x2="360" y2="88"/><line x1="470" y1="33" x2="530" y2="33"/><line x1="250" y1="33" x2="190" y2="33"/>
+    <path d="M360,128 V144 H625 V160"/><path d="M445,144 V160"/><path d="M275,144 V160"/><path d="M360,144 H105 V160"/>
+    <line x1="625" y1="204" x2="625" y2="236"/><path d="M445,204 V220 H190 V236"/><path d="M275,204 V220"/>
+  </g>
+</svg>
+
+<h2>۶-۲. کلاس‌های برنامه</h2>
+<table>
+  <thead><tr><th style="width:24%">کلاس / تابع</th><th>وظیفه</th></tr></thead>
+  <tr><td><code>LenzyabApp</code></td><td>کلاس اصلی؛ ساخت صفحه‌ها، درخواست مجوز، <code>on_pause</code> و <code>on_resume</code>، ذخیره و حذف عکس‌ها و فایل JSON</td></tr>
+  <tr><td><code>CameraScreen</code></td><td>صفحه‌ی اصلی؛ دوربین، فیلترها، تایمر، خطوط، مهر، چرخش، گرفتن عکس و پنل GPS</td></tr>
+  <tr><td><code>GalleryScreen</code></td><td>نمایش عکس‌ها در جدول سه‌ستونی</td></tr>
+  <tr><td><code>ViewerScreen</code></td><td>نمایش یک عکس با اطلاعاتش، باز کردن نقشه و حذف با تأیید</td></tr>
+  <tr><td><code>HelpScreen</code></td><td>صفحه‌ی راهنمای قابلیت‌ها</td></tr>
+  <tr><td><code>GpsService</code></td><td>شروع و توقف GPS با Plyer، شبیه‌سازی موقعیت روی کامپیوتر و نگه‌داری مسیر</td></tr>
+  <tr><td><code>DemoCamera</code></td><td>منظره‌ی متحرک روز و شب که وقتی دوربین پیدا نشود جای آن را می‌گیرد</td></tr>
+  <tr><td><code>SepiaEffect</code>، <code>CoolEffect</code></td><td>دو فیلتر سفارشی با شیدر GLSL</td></tr>
+  <tr><td><code>ShutterButton</code></td><td>دکمه‌ی گرد عکس با انیمیشن فشردن و حلقه‌ی پیشرفت تایمر</td></tr>
+  <tr><td><code>SwitchCameraButton</code></td><td>دکمه‌ی گرد با آیکون دو فلش که با <code>Line</code> و <code>Mesh</code> رسم شده است</td></tr>
+  <tr><td><code>Thumb</code></td><td>عکس کوچک گوشه‌گرد برای آخرین عکس و گالری</td></tr>
+  <tr><td><code>GridOverlay</code>، <code>TrackView</code></td><td>خطوط راهنمای یک‌سوم و نمودار مسیر GPS</td></tr>
+  <tr><td><code>RoundButton</code>، <code>Panel</code></td><td>دکمه و کادر گوشه‌گرد با رنگ‌بندی برنامه</td></tr>
+  <tr><td><code>fa</code>، <code>fa_num</code>، <code>to_jalali</code></td><td>آماده‌سازی متن فارسی، ارقام فارسی و تبدیل تاریخ به شمسی</td></tr>
+</table>
+
+<h2>۶-۳. جواب درخواست مجوز</h2>
+<p>
+بعد از اینکه کاربر به پنجره‌ی مجوز جواب داد، تابع زیر صدا زده می‌شود. این تابع هم از ترد دیگری صدا زده می‌شود، پس
+<code>@mainthread</code> دارد. هر مجوز جداگانه بررسی می‌شود؛ مثلاً اگر کاربر دوربین را اجازه بدهد ولی موقعیت را رد کند،
+دوربین کار می‌کند و نوار GPS قرمز می‌شود و می‌نویسد «مجوز داده نشد».
+</p>
+<pre><span class="k">@mainthread</span>
+<span class="k">def</span> <span class="f">_on_permissions</span>(self, permissions, results):
+    granted = dict(zip(permissions, results))
+    <span class="k">if</span> granted.get(<span class="s">"android.permission.CAMERA"</span>):
+        self.camera_screen.start_camera()
+    <span class="k">else</span>:
+        self.camera_screen.show_toast(<span class="s fa">"<bdi>بدون مجوز دوربین، عکس گرفتن ممکن نیست</bdi>"</span>)
+    <span class="k">if</span> (granted.get(<span class="s">"android.permission.ACCESS_FINE_LOCATION"</span>)
+            <span class="k">or</span> granted.get(<span class="s">"android.permission.ACCESS_COARSE_LOCATION"</span>)):
+        self.gps.start()
+    <span class="k">else</span>:
+        self.gps.set_denied()</pre>
+
+<h2>۶-۴. کلاس GpsService</h2>
+<p>
+این کلاس قلب بخش GPS است. در تابع <code>start</code> ابتدا با Plyer کار می‌کنیم؛ اگر Plyer نصب نباشد یا سیستم‌عامل GPS
+نداشته باشد خطای <code>NotImplementedError</code> رخ می‌دهد و به حالت نمایشی می‌رویم که هر ثانیه یک موقعیت ساختگی تولید می‌کند:
+</p>
+<pre><span class="k">def</span> <span class="f">start</span>(self):
+    <span class="k">try</span>:
+        <span class="k">if</span> gps <span class="k">is</span> None:                       <span class="c"># <bdi>Plyer نصب نیست</bdi></span>
+            <span class="k">raise</span> NotImplementedError
+        gps.configure(on_location=self._on_location, on_status=self._on_status)
+        gps.start(minTime=<span class="s">1000</span>, minDistance=<span class="s">1</span>)
+        self.mode = <span class="s">"waiting"</span>
+    <span class="k">except</span> NotImplementedError:               <span class="c"># <bdi>مثلاً روی ویندوز</bdi></span>
+        self.mode = <span class="s">"demo"</span>
+        self._demo_event = Clock.schedule_interval(self._demo_tick, <span class="s">1.0</span>)
+
+<span class="k">@mainthread</span>                                    <span class="c"># <bdi>callback از ترد دیگر می‌آید</bdi></span>
+<span class="k">def</span> <span class="f">_on_location</span>(self, **kw):
+    self.mode = <span class="s">"real"</span>
+    self._store(kw[<span class="s">"lat"</span>], kw[<span class="s">"lon"</span>],          <span class="c"># <bdi>این دو تضمین شده‌اند</bdi></span>
+                kw.get(<span class="s">"accuracy"</span>), kw.get(<span class="s">"altitude"</span>),
+                kw.get(<span class="s">"speed"</span>), kw.get(<span class="s">"bearing"</span>))</pre>
+<p>
+تابع <code>_store</code> اطلاعات را در یک دیکشنری نگه می‌دارد، شمارنده‌ی گزارش‌ها را زیاد می‌کند، موقعیت را به فهرست مسیر
+اضافه می‌کند (فقط چهل مورد آخر نگه داشته می‌شود) و تابع <code>on_update</code> را صدا می‌زند تا صفحه‌ی دوربین نوار GPS، پنل و
+نمودار مسیر را به‌روز کند. به این ترتیب کلاس GPS هیچ وابستگی‌ای به ویجت‌ها ندارد و فقط خبر می‌دهد که اطلاعات تغییر کرده است.
+</p>
+
+<h2>۶-۵. ساخت دوربین و حالت نمایشی</h2>
+<p>
+ساخت ویجت <code>Camera</code> روی سیستمی که دوربین یا «ارائه‌دهنده‌ی دوربین» (مثل OpenCV یا GStreamer) ندارد، خطا می‌دهد.
+برای اینکه برنامه روی هر کامپیوتری قابل اجرا و تست باشد، ساخت دوربین داخل <code>try</code> است و در صورت خطا یک
+<code>DemoCamera</code> ساخته می‌شود که همان ویژگی‌های <code>index</code> و <code>play</code> را دارد:
+</p>
+<pre><span class="k">def</span> <span class="f">_make_camera</span>(self, index):
+    <span class="k">try</span>:
+        <span class="k">from</span> kivy.core.camera <span class="k">import</span> Camera <span class="k">as</span> CoreCamera
+        <span class="k">if</span> CoreCamera <span class="k">is</span> None:                 <span class="c"># <bdi>هیچ ارائه‌دهنده‌ی دوربینی نصب نیست</bdi></span>
+            <span class="k">raise</span> RuntimeError(<span class="s">"no camera provider"</span>)
+        cam = Camera(index=index, resolution=(<span class="s">640</span>, <span class="s">480</span>), play=True, fit_mode=<span class="s">"cover"</span>)
+        <span class="k">return</span> cam, True
+    <span class="k">except</span> Exception:
+        <span class="k">return</span> DemoCamera(index=index), False</pre>
+<p>
+<code>DemoCamera</code> یک ویجت معمولی است که با <code>Clock.schedule_interval</code> سی بار در ثانیه دوباره رسم می‌شود. آسمان با یک
+بافت شیب‌دار (<code>Texture</code> یک پیکسل در ۶۴ پیکسل)، کوه‌ها با <code>Mesh</code> از نوع <code>triangle_strip</code>، و خورشید، ابرها،
+ماه و ستاره‌ها با <code>Ellipse</code> رسم شده‌اند. چون این ویجت هم داخل <code>EffectWidget</code> است، همه‌ی فیلترها و قابلیت‌ها روی آن
+دقیقاً مثل دوربین واقعی کار می‌کنند.
+</p>
+
+<h2>۶-۶. گرفتن و ذخیره‌ی عکس</h2>
+<p>مراحل گرفتن عکس از لحظه‌ی زدن دکمه تا ذخیره در شکل زیر آمده است:</p>
+<svg class="diagram" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn">
+  <defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96ab"/></marker></defs>
+  <g font-size="12" text-anchor="middle">
+    <rect x="590" y="20" width="120" height="56" rx="12" fill="#0b0f17"/><text x="650" y="44" fill="#fff" font-weight="700">زدن دکمه</text><text x="650" y="63" fill="#9fb0c8" font-size="10.5" direction="ltr">on_shutter</text>
+    <rect x="440" y="20" width="120" height="56" rx="12" fill="#c98a07"/><text x="500" y="44" fill="#fff" font-weight="700">تایمر روشن است؟</text><text x="500" y="63" fill="#fff4d6" font-size="10.5">بله: شمارش معکوس</text>
+    <rect x="290" y="20" width="120" height="56" rx="12" fill="#2457c5"/><text x="350" y="44" fill="#fff" font-weight="700" direction="ltr">export_as_image</text><text x="350" y="63" fill="#dbe6ff" font-size="10.5">تصویر کادر + مهر</text>
+    <rect x="140" y="20" width="120" height="56" rx="12" fill="#14907f"/><text x="200" y="44" fill="#fff" font-weight="700">اصلاح شفافیت</text><text x="200" y="63" fill="#d5fbf5" font-size="10.5">alpha = 255</text>
+    <rect x="10" y="20" width="100" height="56" rx="12" fill="#3a6fd8"/><text x="60" y="44" fill="#fff" font-weight="700">ذخیره‌ی PNG</text><text x="60" y="63" fill="#dbe6ff" font-size="10.5" direction="ltr">user_data_dir</text>
+    <rect x="10" y="120" width="200" height="56" rx="12" fill="#e9eef6"/><text x="110" y="144" fill="#0f1b33" font-weight="700">ثبت اطلاعات در JSON</text><text x="110" y="163" fill="#5d6779" font-size="10.5">زمان، مختصات، فیلتر، دوربین</text>
+    <rect x="250" y="120" width="230" height="56" rx="12" fill="#e9fbf8" stroke="#14907f"/><text x="365" y="144" fill="#0f1b33" font-weight="700">بازخورد به کاربر</text><text x="365" y="163" fill="#5d6779" font-size="10.5">فلش سفید، لرزش، عکس کوچک، پیام</text>
+  </g>
+  <g stroke="#8a96ab" stroke-width="2.2" fill="none" marker-end="url(#ar4)">
+    <line x1="588" y1="48" x2="564" y2="48"/><line x1="438" y1="48" x2="414" y2="48"/><line x1="288" y1="48" x2="264" y2="48"/><line x1="138" y1="48" x2="114" y2="48"/>
+    <line x1="60" y1="78" x2="60" y2="116"/><line x1="212" y1="148" x2="246" y2="148"/>
+  </g>
+</svg>
+<p>
+عکس از ویجت <code>viewport</code> گرفته می‌شود که فقط شامل <code>EffectWidget</code> (دوربین با فیلتر) و نوار مهر است؛ برای همین دکمه‌ها،
+خطوط راهنما و شمارش معکوس در عکس نمی‌آیند. یک مشکل جالب که در حین ساخت پروژه پیدا کردیم این بود که عکس‌های ذخیره‌شده در
+بعضی نقاط نیمه‌شفاف بودند. دلیلش این است که هنگام رسم رنگ‌های نیمه‌شفاف (مثل هاله‌ی خورشید یا زمینه‌ی نوار مهر) داخل FBO،
+کانال شفافیت (alpha) هم با همان فرمول ترکیب رنگ محاسبه می‌شود و از ۱ کمتر می‌شود. راه‌حل ما این بود که قبل از ذخیره، بایت
+چهارم هر پیکسل را ۲۵۵ کنیم:
+</p>
+<pre><span class="k">def</span> <span class="f">take_photo</span>(self):
+    self.update_stamp()
+    path, name = self.app.new_photo_path()           <span class="c"># IMG_20261205_194426.png</span>
+    image = self.viewport.export_as_image()
+    pixels = bytearray(image.texture.pixels)         <span class="c"># <bdi>هر پیکسل ۴ بایت: R G B A</bdi></span>
+    pixels[<span class="s">3</span>::<span class="s">4</span>] = bytes([<span class="s">255</span>]) * (len(pixels) // <span class="s">4</span>)  <span class="c"># <bdi>همه‌ی alphaها = کاملاً مات</bdi></span>
+    image.texture.blit_buffer(bytes(pixels), colorfmt=<span class="s">"rgba"</span>, bufferfmt=<span class="s">"ubyte"</span>)
+    image.save(path, flipped=False)
+    self.app.add_photo(name, {<span class="s">"time"</span>: ..., <span class="s">"lat"</span>: ..., <span class="s">"lon"</span>: ..., <span class="s">"filter"</span>: ...})
+    self.flash.opacity = <span class="s">0.9</span>
+    Animation(opacity=<span class="s">0</span>, d=<span class="s">0.35</span>).start(self.flash)   <span class="c"># <bdi>افکت فلش</bdi></span></pre>
+<p>
+عبارت <code>pixels[3::4]</code> با برش (slicing) پایتون از بایت چهارم شروع می‌کند و هر چهار بایت یکی را انتخاب می‌کند؛ یعنی دقیقاً
+همه‌ی بایت‌های alpha. این کار بدون حلقه و در یک خط انجام می‌شود و حتی روی گوشی هم سریع است.
+</p>
+
+<h2>۶-۷. فیلتر سفارشی با GLSL</h2>
+<p>
+برای ساخت یک افکت جدید کافی است از <code>EffectBase</code> ارث ببریم و یک تابع GLSL به نام <code>effect</code> بنویسیم که رنگ هر پیکسل را
+می‌گیرد و رنگ جدید را برمی‌گرداند. فیلتر «قدیمی» (سپیا) این‌طور نوشته شده است:
+</p>
+<pre>SEPIA_GLSL = <span class="s">"""
+vec4 effect(vec4 color, sampler2D texture, vec2 tex_coords, vec2 coords)
+{
+    float r = dot(color.rgb, vec3(0.393, 0.769, 0.189));
+    float g = dot(color.rgb, vec3(0.349, 0.686, 0.168));
+    float b = dot(color.rgb, vec3(0.272, 0.534, 0.131));
+    return vec4(min(r, 1.0), min(g, 1.0), min(b, 1.0), color.a);
+}
+"""</span>
+
+<span class="k">class</span> <span class="f">SepiaEffect</span>(EffectBase):
+    <span class="k">def</span> <span class="f">__init__</span>(self, **kw):
+        super().__init__(**kw)
+        self.glsl = SEPIA_GLSL
+
+<span class="c"># <bdi>عوض کردن فیلتر: فقط فهرست effects را عوض می‌کنیم</bdi></span>
+self.effect.effects = [SepiaEffect()]</pre>
+<p>
+هر فیلتر در فهرست <code>FILTERS</code> به شکل یک جفت (نام فارسی، تابع سازنده) تعریف شده است. اضافه کردن فیلتر جدید فقط یک خط
+به این فهرست اضافه می‌کند و دکمه‌ی آن خودکار در نوار فیلترها ساخته می‌شود.
+</p>
+
+<h2>۶-۸. نمایش متن فارسی و تاریخ شمسی</h2>
+<p>
+Kivy حروف فارسی را جدا جدا و از چپ به راست نمایش می‌دهد. برای حل این مشکل از دو کتابخانه استفاده می‌کنیم:
+<code>arabic_reshaper</code> شکل درست هر حرف (اول، وسط، آخر کلمه) را انتخاب می‌کند و <code>get_display</code> از python-bidi ترتیب
+حروف را برای نمایش راست‌به‌چپ برعکس می‌کند. چون bidi با متن چندخطی درست کار نمی‌کند، هر خط جدا پردازش می‌شود:
+</p>
+<pre><span class="k">def</span> <span class="f">fa</span>(text):
+    <span class="k">return</span> <span class="s">"\n"</span>.join(get_display(arabic_reshaper.reshape(line))
+                     <span class="k">for</span> line <span class="k">in</span> str(text).split(<span class="s">"\n"</span>))
+
+<span class="k">def</span> <span class="f">fa_num</span>(value):                                <span class="c"># <bdi>1405 → ۱۴۰۵</bdi></span>
+    <span class="k">return</span> str(value).translate(str.maketrans(<span class="s">"0123456789."</span>, <span class="s fa">"<bdi>۰۱۲۳۴۵۶۷۸۹٫</bdi>"</span>))</pre>
+<p>
+یک نکته‌ی ریز: وقتی مختصات انگلیسی مثل <code>35.70035 , 51.33942</code> داخل یک جمله‌ی فارسی به <code>get_display</code> داده شود، الگوریتم
+bidi دو عدد را جابه‌جا می‌کند و طول جغرافیایی قبل از عرض نمایش داده می‌شود. برای همین در نوار GPS و صفحه‌ی نمایش عکس،
+بخش فارسی و مختصات را جدا آماده می‌کنیم و بعد کنار هم می‌گذاریم.
+</p>
+<p>
+تاریخ روی مهر عکس شمسی است. تابع <code>to_jalali</code> با الگوریتم محاسباتی رایج، تاریخ میلادی را به شمسی تبدیل می‌کند؛ مثلاً
+۵ دسامبر ۲۰۲۶ به ۱۴۰۵/۰۹/۱۴. این تابع با چند تاریخ شناخته‌شده مثل اول فروردین ۱۴۰۳ و ۱۴۰۴ تست شده است.
+</p>
+
+<h2>۶-۹. چرخه‌ی عمر برنامه</h2>
+<p>
+در اندروید وقتی کاربر از برنامه خارج می‌شود (مثلاً دکمه‌ی Home را می‌زند)، برنامه بسته نمی‌شود بلکه به حالت «توقف» می‌رود.
+اگر در این حالت GPS و دوربین روشن بمانند، باتری مصرف می‌کنند و دوربین برای برنامه‌های دیگر قفل می‌ماند:
+</p>
+<pre><span class="k">def</span> <span class="f">on_pause</span>(self):
+    self.gps.stop()                      <span class="c"># <bdi>توقف GPS برای کم کردن مصرف باتری</bdi></span>
+    self.camera_screen.stop_camera()     <span class="c"># cam.play = False</span>
+    <span class="k">return</span> True                          <span class="c"># <bdi>True یعنی برنامه بسته نشود و بعداً ادامه پیدا کند</bdi></span>
+
+<span class="k">def</span> <span class="f">on_resume</span>(self):
+    self.gps.start()
+    self.camera_screen.resume_camera()</pre>
+
+<h2>۶-۱۰. ذخیره‌ی اطلاعات عکس‌ها</h2>
+<p>
+برنامه پایگاه داده ندارد. عکس‌ها در پوشه‌ی <code>photos</code> داخل <code>user_data_dir</code> با نامی بر اساس تاریخ و ساعت ذخیره می‌شوند
+و اطلاعات هر عکس در فایل <code>photos.json</code> نوشته می‌شود. هنگام شروع برنامه این فایل با <code>json.load</code> خوانده و بعد از هر
+عکس یا حذف، دوباره ذخیره می‌شود. برای هر عکس زمان، عرض و طول جغرافیایی، دقت، حالت GPS (واقعی یا شبیه‌سازی)، نام فیلتر و دوربین جلو یا عقب ثبت می‌شود.</p>
+
+<!-- ======================= فصل ۷ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۷</span>اجرا و ساخت APK</h1>
+
+<h2>۷-۱. اجرا روی کامپیوتر</h2>
+<p>
+کد برنامه در پوشه‌ی <code>code</code> و این مستند در پوشه‌ی <code>document</code> قرار دارد (فایل <code>README.md</code> ساختار کامل را نشان می‌دهد). طبق توصیه‌ی ارائه، اول برنامه را روی کامپیوتر تست می‌کنیم. Kivy روی سیستم ما فقط روی پایتون ۳٫۱۳ نصب است، برای همین از
+<code>py -3.13</code> استفاده می‌کنیم:
+</p>
+<pre>py -3.13 -m pip install kivy plyer arabic-reshaper python-bidi
+cd code
+py -3.13 main.py</pre>
+<p>
+اگر کامپیوتر وبکم داشته باشد و بخواهیم به جای دوربین نمایشی از آن استفاده کنیم، باید یک ارائه‌دهنده‌ی دوربین برای Kivy نصب
+کنیم. ساده‌ترین راه روی ویندوز نصب OpenCV با دستور <code>py -3.13 -m pip install opencv-python</code> است. پیام <code>No module named 'plyer.platforms.win.gps'</code> در لاگ هم طبیعی است و یعنی برنامه به شبیه‌سازی GPS رفته است.
+</p>
+
+<h2>۷-۲. فایل buildozer.spec</h2>
+<p>مهم‌ترین خط‌های فایل spec پروژه این‌ها هستند:</p>
+<pre>title = Lenzyab
+package.name = lenzyab
+package.domain = org.daneshgah
+source.include_exts = py,png,jpg,kv,atlas,ttf        <span class="c"># <bdi>فونت فارسی (ttf) لازم است</bdi></span>
+
+requirements = python3,kivy==2.3.1,plyer,pyjnius,android,arabic-reshaper,python-bidi==0.4.2,six
+
+orientation = portrait
+android.permissions = CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, VIBRATE
+android.api = 33
+android.minapi = 21
+android.archs = arm64-v8a, armeabi-v7a</pre>
+<div class="note">
+<b>چرا python-bidi نسخه‌ی ۰٫۴٫۲؟</b> نسخه‌های جدید python-bidi (از ۰٫۵ به بعد) با زبان Rust نوشته شده‌اند و python-for-android
+نمی‌تواند آن‌ها را به‌راحتی برای اندروید بسازد. نسخه‌ی ۰٫۴٫۲ پایتون خالص است و فقط به کتابخانه‌ی <code>six</code> نیاز دارد، برای همین
+آن را در requirements آورده‌ایم. این همان خطای «کتابخانه روی گوشی پیدا نمی‌شود» در اسلاید ۲۲ است: هر کتابخانه‌ای که برنامه
+استفاده می‌کند باید در requirements باشد.
+</div>
+
+<h2>۷-۳. ساخت و نصب APK</h2>
+<p>
+Buildozer روی لینوکس یا مک اجرا می‌شود؛ روی ویندوز باید از WSL (لینوکس داخل ویندوز) استفاده کرد. بعد از نصب Buildozer داخل
+WSL و وصل کردن گوشی با کابل USB (با فعال بودن USB Debugging)، دستورهای زیر را اجرا می‌کنیم:
+</p>
+<pre><span class="c"># <bdi>ساخت، نصب و اجرا روی گوشی</bdi></span>
+buildozer -v android debug deploy run
+
+<span class="c"># <bdi>دیدن لاگ‌ها و خطاهای پایتون</bdi></span>
+buildozer android logcat
+adb logcat | grep python</pre>
+<p>
+اولین ساخت چون SDK و NDK اندروید را دانلود و پایتون را کامپایل می‌کند طولانی است (ممکن است نیم ساعت یا بیشتر طول بکشد)؛
+ساخت‌های بعدی خیلی سریع‌تر هستند. فایل APK نهایی در پوشه‌ی <code>bin</code> ساخته می‌شود و می‌توان آن را جداگانه هم روی گوشی نصب کرد.
+</p>
+
+<!-- ======================= فصل ۸ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۸</span>تست و خطایابی</h1>
+
+<h2>۸-۱. تست روی کامپیوتر</h2>
+<p>
+برنامه روی ویندوز ۱۱ با پایتون ۳٫۱۳ و Kivy ۲٫۳٫۱ اجرا و همه‌ی قابلیت‌ها تست شد. برای اینکه تست تکرارپذیر باشد، یک اسکریپت
+کوچک نوشتیم که برنامه را باز می‌کند و به ترتیب فیلترها را عوض می‌کند، عکس می‌گیرد، تایمر را روشن می‌کند، صفحه‌ها را باز
+می‌کند و از هر مرحله تصویر می‌گیرد؛ تصاویر فصل ۵ همین تصاویر هستند. نتیجه‌ی تست‌ها:
+</p>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:38%">سناریو</th><th>نتیجه‌ی مورد انتظار</th><th style="width:11%">نتیجه</th></tr></thead>
+  <tr><td>۱</td><td>اجرا بدون دوربین و بدون GPS</td><td>دوربین نمایشی و موقعیت شبیه‌سازی‌شده بدون خطا</td><td>✔ موفق</td></tr>
+  <tr><td>۲</td><td>عکس گرفتن با هر شش فیلتر</td><td>شش فایل PNG با فیلتر درست و مهر تاریخ و مختصات</td><td>✔ موفق</td></tr>
+  <tr><td>۳</td><td>بررسی شفافیت عکس‌ها</td><td>کانال alpha همه‌ی پیکسل‌ها ۲۵۵ باشد</td><td>✔ موفق</td></tr>
+  <tr><td>۴</td><td>تایمر ۱۰ ثانیه</td><td>شمارش معکوس، حلقه‌ی پیشرفت و عکس بعد از ۱۰ ثانیه</td><td>✔ موفق</td></tr>
+  <tr><td>۵</td><td>جابه‌جایی دوربین</td><td>منظره‌ی شب و پیام «دوربین جلو»</td><td>✔ موفق</td></tr>
+  <tr><td>۶</td><td>خطوط راهنما و مهر مکان</td><td>خطوط فقط روی پیش‌نمایش؛ مهر روی عکس</td><td>✔ موفق</td></tr>
+  <tr><td>۷</td><td>چرخش پیش‌نمایش</td><td>چرخش ۹۰ درجه‌ای و پر شدن کامل کادر</td><td>✔ موفق</td></tr>
+  <tr><td>۸</td><td>پنل GPS</td><td>نمایش شش مقدار و رسم مسیر</td><td>✔ موفق</td></tr>
+  <tr><td>۹</td><td>گالری، نمایش و حذف عکس</td><td>نمایش جدیدترین اول، اطلاعات درست، تأیید قبل از حذف</td><td>✔ موفق</td></tr>
+  <tr><td>۱۰</td><td>بستن و باز کردن دوباره‌ی برنامه</td><td>عکس‌ها و اطلاعاتشان از فایل JSON دوباره خوانده شوند</td><td>✔ موفق</td></tr>
+  <tr><td>۱۱</td><td>تبدیل تاریخ شمسی</td><td>۲۰۲۶/۱۲/۰۵ ← ۱۴۰۵/۰۹/۱۴ و ۲۰۲۵/۰۳/۲۱ ← ۱۴۰۴/۰۱/۰۱</td><td>✔ موفق</td></tr>
+</table>
+
+<h2>۸-۲. چک‌لیست تست روی گوشی</h2>
+<p>
+GPS و دوربین روی شبیه‌ساز اندروید محدود هستند و بهتر است روی گوشی واقعی تست شوند. موارد زیر باید بعد از نصب APK روی گوشی
+بررسی شوند:
+</p>
+<ul>
+  <li>پنجره‌ی مجوز دوربین و موقعیت هنگام اولین اجرا نمایش داده شود و رد کردن هر کدام باعث بسته شدن برنامه نشود.</li>
+  <li>در فضای باز، نقطه‌ی نوار GPS بعد از چند ثانیه فیروزه‌ای شود و دقت به چند متر برسد؛ داخل ساختمان ممکن است موقعیت دیر برسد یا دقت کمتر باشد.</li>
+  <li>با خاموش کردن Location گوشی، پیام «سرویس موقعیت گوشی خاموش است» در پنل GPS دیده شود.</li>
+  <li>جهت پیش‌نمایش بررسی و در صورت نیاز با دکمه‌ی چرخش اصلاح شود؛ دوربین جلو و عقب هر دو کار کنند.</li>
+  <li>با زدن دکمه‌ی Home و برگشتن به برنامه، دوربین و GPS دوباره کار کنند؛ دکمه‌ی بازگشت گوشی و دکمه‌ی «نمایش روی نقشه» درست عمل کنند.</li>
+</ul>
+
+<h2>۸-۳. مشکلاتی که در حین ساخت پروژه حل کردیم</h2>
+<table>
+  <thead><tr><th style="width:30%">مشکل</th><th style="width:28%">علت</th><th>راه‌حل</th></tr></thead>
+  <tr><td>برنامه روی کامپیوتر با ساخت Camera خطا می‌داد</td><td>هیچ ارائه‌دهنده‌ی دوربینی (OpenCV یا GStreamer) نصب نبود</td><td>ساخت دوربین در <code>try</code> و استفاده از <code>DemoCamera</code></td></tr>
+  <tr><td><code>NotImplementedError</code> از Plyer</td><td>Plyer روی ویندوز GPS ندارد</td><td>گرفتن خطا و رفتن به حالت شبیه‌سازی موقعیت</td></tr>
+  <tr><td>عکس‌های ذخیره‌شده نیمه‌شفاف بودند</td><td>محاسبه‌ی alpha هنگام ترکیب رنگ‌های نیمه‌شفاف در FBO</td><td>۲۵۵ کردن بایت alpha همه‌ی پیکسل‌ها قبل از ذخیره</td></tr>
+  <tr><td>جای عرض و طول جغرافیایی در متن فارسی عوض می‌شد</td><td>الگوریتم bidi اعداد جداشده با کاما را جابه‌جا می‌کند</td><td>آماده کردن جداگانه‌ی بخش فارسی و مختصات</td></tr>
+  <tr><td>python-bidi جدید برای اندروید ساخته نمی‌شود</td><td>نسخه‌های ۰٫۵ به بعد با Rust نوشته شده‌اند</td><td>استفاده از نسخه‌ی ۰٫۴٫۲ و افزودن <code>six</code></td></tr>
+</table>
+
+<!-- ======================= فصل ۹ ======================= -->
+<h1 class="chapter"><span class="num">فصل ۹</span>جمع‌بندی و منابع</h1>
+
+<h2>۹-۱. جمع‌بندی</h2>
+<p>
+در این پروژه مطالب ارائه‌ی «GPS و دوربین در Kivy» را در یک برنامه‌ی کامل پیاده کردیم. برنامه‌ی لنزیاب نشان می‌دهد که:
+</p>
+<ul>
+  <li>با <b>Kivy و Buildozer</b> می‌توان یک برنامه‌ی پایتونی ساخت که هم روی کامپیوتر و هم روی اندروید اجرا شود.</li>
+  <li><b>Plyer</b> ساده‌ترین راه برای GPS و حسگرهاست و با گرفتن <code>NotImplementedError</code> می‌توان برنامه را روی سیستم‌های بدون حسگر هم قابل اجرا نگه داشت.</li>
+  <li>ویجت <b>Camera</b> همراه با <b>EffectWidget</b> برای یک برنامه‌ی دوربین ساده با فیلترهای زنده کافی است.</li>
+  <li>همیشه باید <b>مجوز را در spec اعلام و در زمان اجرا درخواست کرد</b>، چرخه‌ی عمر برنامه را مدیریت کرد و برنامه را روی گوشی واقعی تست کرد.</li>
+</ul>
+
+<h2>۹-۲. توسعه‌های آینده</h2>
+<ul>
+  <li>ذخیره‌ی عکس در گالری عمومی گوشی با MediaStore (از طریق Pyjnius) و نوشتن مختصات در اطلاعات EXIF عکس.</li>
+  <li>نمایش محل عکس‌ها روی نقشه داخل خود برنامه با <code>mapview</code> از Kivy Garden.</li>
+  <li>استفاده از Camera4Kivy برای کیفیت بالاتر، فوکوس و زوم، و اسکن QR با pyzbar؛ و قطب‌نما برای ثبت جهت عکس.</li>
+</ul>
+
+<h2>۹-۳. منابع</h2>
+<ol class="refs">
+  <li>مستندات رسمی Kivy: <span class="en">kivy.org/doc/stable</span> (بخش‌های Camera، EffectWidget، Graphics و ScreenManager)</li>
+  <li>مستندات Plyer: <span class="en">plyer.readthedocs.io</span> (بخش GPS و Vibrator)</li>
+  <li>مستندات Buildozer: <span class="en">buildozer.readthedocs.io</span></li>
+  <li>مستندات python-for-android: <span class="en">python-for-android.readthedocs.io</span> (مجوزها و ماژول android)</li>
+  <li>مستندات توسعه‌دهندگان اندروید درباره‌ی مجوزهای زمان اجرا و موقعیت مکانی: <span class="en">developer.android.com</span></li>
+  <li>اسلایدهای ارائه‌ی کلاسی «دسترسی به قابلیت‌های سخت‌افزاری اندروید و حسگرها: GPS و دوربین در Kivy»</li>
+</ol>
+
+</body>
+</html>
