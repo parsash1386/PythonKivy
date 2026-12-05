@@ -29,9 +29,10 @@ android.minapi = 21
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
 
-# نسخه‌ی پایدار python-for-android (پایتون ۳٫۱۱ و NDK 25b)؛
-# نسخه‌ی پیش‌فرض جدید با پایتون ۳٫۱۴ در مرحله‌ی pip خطا می‌دهد
-p4a.branch = v2024.01.21
+# شاخه‌ی develop از python-for-android: آخرین نسخه‌ی منتشرشده (master) در مرحله‌ی
+# pip خطا می‌دهد (issue 3411) و رفعش فعلاً فقط در develop است. develop با NDK 28
+# کتابخانه‌ها را برای گوشی‌های جدید (صفحه‌ی حافظه‌ی ۱۶ کیلوبایتی) هم درست می‌سازد.
+p4a.branch = develop
 
 [buildozer]
 
