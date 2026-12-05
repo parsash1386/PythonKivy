@@ -29,6 +29,10 @@ android.minapi = 21
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
 
+# نسخه‌ی پایدار python-for-android (پایتون ۳٫۱۱ و NDK 25b)؛
+# نسخه‌ی پیش‌فرض جدید با پایتون ۳٫۱۴ در مرحله‌ی pip خطا می‌دهد
+p4a.branch = v2024.01.21
+
 [buildozer]
 
 # ۲ = نمایش همه‌ی پیام‌ها هنگام ساخت (برای خطایابی)
