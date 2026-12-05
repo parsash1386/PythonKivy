@@ -28,7 +28,7 @@ jobs:
             libffi-dev libssl-dev automake build-essential
 
       - name: Install Buildozer
-        run: pip install "buildozer==1.5.0" "cython==0.29.36" setuptools
+        run: pip install buildozer cython setuptools
 
       - name: Cache Buildozer downloads
         uses: actions/cache@v4
