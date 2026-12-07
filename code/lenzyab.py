@@ -955,9 +955,13 @@ class CameraScreen(Screen):
     # ---------------- دوربین ----------------
     def start_camera(self):
         """ساخت ویجت دوربین؛ اگر دوربین نبود از دوربین نمایشی استفاده می‌کنیم."""
+        cam, real = self._make_camera(self.cam_index)
+        self._install_camera(cam, real)
+
+    def _install_camera(self, cam, real):
         if self.cam is not None:
             self.effect.remove_widget(self.cam)
-        self.cam, self.real_camera = self._make_camera(self.cam_index)
+        self.cam, self.real_camera = cam, real
         self.cam.size_hint = (None, None)
         with self.cam.canvas.before:
             PushMatrix()
@@ -995,14 +999,50 @@ class CameraScreen(Screen):
         self._rot.angle = self.rotation
 
     def stop_camera(self):
-        if self.cam is not None:
+        """
+        هنگام رفتن برنامه به پس‌زمینه (on_pause).
+        دوربین واقعی را کامل آزاد می‌کنیم: اندروید دوربین را از برنامه‌های پس‌زمینه
+        پس می‌گیرد و روشن کردن دوباره‌ی همان دوربین قدیمی خطای startPreview failed می‌دهد.
+        """
+        if self.cam is None:
+            return
+        if not self.real_camera:
             self.cam.play = False
+            return
+        try:
+            self.cam.play = False
+            core = getattr(self.cam, "_camera", None)
+            if core is not None and hasattr(core, "_release_camera"):
+                core._release_camera()          # آزاد کردن android.hardware.Camera
+        except Exception:
+            pass
+        self.effect.remove_widget(self.cam)
+        self.cam = None
+        self._camera_released = True
 
     def resume_camera(self):
-        if self.cam is not None:
+        """هنگام برگشتن به برنامه (on_resume): دوربین را از نو می‌سازیم."""
+        if getattr(self, "_camera_released", False):
+            Clock.schedule_once(lambda dt: self._reopen_camera(0), 0.3)
+        elif self.cam is not None:
             self.cam.play = True
 
+    def _reopen_camera(self, attempt):
+        try:
+            cam = Camera(index=self.cam_index, resolution=(640, 480), play=True, fit_mode="cover")
+        except Exception:
+            # ممکن است اندروید هنوز دوربین را به برنامه برنگردانده باشد؛ چند بار دیگر امتحان می‌کنیم
+            if attempt < 6:
+                Clock.schedule_once(lambda dt: self._reopen_camera(attempt + 1), 0.5)
+            else:
+                self.show_toast("دوربین در دسترس نیست؛ برنامه را دوباره باز کنید")
+            return
+        self._camera_released = False
+        self._install_camera(cam, True)
+
     def switch_camera(self):
+        if self.cam is None:
+            return
         new_index = 1 - self.cam_index
         if self.real_camera:
             old = self.cam_index
@@ -1098,6 +1138,9 @@ class CameraScreen(Screen):
         self.shutter.set_counting(False)
 
     def take_photo(self):
+        if self.cam is None:
+            self.show_toast("دوربین در حال آماده شدن است")
+            return
         self.update_stamp()
         path, name = self.app.new_photo_path()
         # مثل export_to_png، ولی کانال شفافیت (alpha) را کامل می‌کنیم؛ چون رنگ‌های
