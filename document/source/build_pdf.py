@@ -7,6 +7,8 @@
   ۲. یک بار PDF ساخته می‌شود تا شماره‌ی صفحه‌ی هر تیتر (از bookmarkهای PDF) پیدا شود.
   ۳. شماره‌ها در فهرست نوشته می‌شوند و PDF نهایی دوباره ساخته می‌شود.
 
+دو نسخه ساخته می‌شود: رنگی (برای نمایش) و سیاه‌وسفید (برای چاپ، با کلاس bw روی body).
+
 اجرا:  py -3.13 build_pdf.py
 نیاز:  pymupdf  (py -3.13 -m pip install pymupdf)
 """
@@ -23,7 +25,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "document.html")
 TMP_HTML = os.path.join(HERE, "_build.html")
 TMP_PDF = os.path.join(HERE, "_build.pdf")
-OUT_PDF = os.path.join(os.path.dirname(HERE), "مستند پروژه لنزیاب.pdf")
+OUT_DIR = os.path.dirname(HERE)
+OUTPUTS = [
+    (False, os.path.join(OUT_DIR, "مستند پروژه لنزیاب.pdf")),
+    (True, os.path.join(OUT_DIR, "مستند پروژه لنزیاب - نسخه چاپی سیاه سفید.pdf")),
+]
 
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -62,9 +68,11 @@ def render(html_text):
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def build():
+def build(bw, out_pdf):
     with open(SRC, encoding="utf-8") as f:
         html = f.read()
+    if bw:
+        html = html.replace("<body>", '<body class="bw">', 1)
     items = headings(html)
 
     def toc_html(pages):
@@ -94,14 +102,15 @@ def build():
     render(html.replace("<!--TOC-->", toc_html(pages)))
     doc = fitz.open(TMP_PDF)
     doc.set_metadata({"title": "مستند پروژه لنزیاب", "author": "", "subject": "دوربین و GPS در Kivy"})
-    doc.save(OUT_PDF, garbage=3, deflate=True)
+    doc.save(out_pdf, garbage=3, deflate=True)
     n = len(doc)
     doc.close()
     os.remove(TMP_PDF)
     os.remove(TMP_HTML)
     print("pages:", n)
-    print("saved:", OUT_PDF)
+    print("saved:", out_pdf)
 
 
 if __name__ == "__main__":
-    build()
+    for bw, out_pdf in OUTPUTS:
+        build(bw, out_pdf)

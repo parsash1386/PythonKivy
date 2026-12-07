@@ -21,7 +21,7 @@
 * { box-sizing: border-box; }
 html { direction: rtl; }
 body {
-  font-family: "Vazirmatn", sans-serif; font-size: 9.9pt; line-height: 1.7;
+  font-family: "Vazirmatn", sans-serif; font-size: 9.9pt; line-height: 1.66;
   color: #1d2535; margin: 0; text-align: justify;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -117,6 +117,53 @@ figcaption { font-size: 9.2pt; color: #5d6779; margin-top: 4px; }
 .diagram { width: 100%; break-inside: avoid; margin: 4px 0 4px; }
 .avoid { break-inside: avoid; }
 .refs li { font-size: 9.4pt; margin-bottom: 0; line-height: 1.65; }
+
+/* ================= نسخه‌ی چاپی سیاه‌وسفید (body.bw) ================= */
+body.bw { color: #000; }
+.bw b, .bw strong, .bw h1.chapter, .bw h2, .bw h3, .bw .toc-title, .bw .toc li.ch { color: #000; }
+.bw .toc li.sec { color: #222; }
+.bw .en, .bw td code, .bw p code, .bw li code { color: #000; background: #ececec; }
+.bw h1.chapter { border-bottom: 1.5px solid #000; }
+.bw h1.chapter .num { background: #fff; color: #000; border: 1.5px solid #000; }
+.bw h2 { border-bottom: 0.5px solid #999; padding-bottom: 1px; }
+
+.bw .cover .band, .bw .cover .stripe, .bw .cover .glow { display: none; }
+.bw .cover { border: 1.6px solid #000; width: 186mm; height: 270mm; margin: 13mm 12mm; }
+.bw .cover .phone { border-color: #000; border-width: 1mm; box-shadow: none; top: 18mm; left: 12mm; }
+.bw .cover .titles { top: 26mm; right: 12mm; color: #000; }
+.bw .cover .uni, .bw .cover .course, .bw .cover .based { color: #222; }
+.bw .cover .apptitle, .bw .cover .sub { color: #000; }
+.bw .cover .line { background: #000; }
+.bw .cover .cards { top: 166mm; right: 12mm; left: 12mm; }
+.bw .cover .card { background: #fff; border: 1px solid #000; border-top: 2.5mm solid #000; }
+.bw .cover .card .k { color: #333; }
+.bw .cover .card .v { color: #000; }
+.bw .cover .date { bottom: 10mm; right: 12mm; color: #000; }
+.bw .cover .tech { bottom: 10mm; left: 12mm; color: #333; }
+
+.bw pre { background: #f3f3f3; color: #000; border: 1px solid #999; border-left: 4px solid #000; }
+.bw pre .c { color: #555; font-style: italic; }
+.bw pre .k, .bw pre .f { color: #000; font-weight: 700; }
+.bw pre .s { color: #333; }
+.bw .codecap, .bw figcaption { color: #222; }
+
+.bw th { background: #e4e4e4; color: #000; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; }
+.bw td { border-bottom: 0.8px solid #aaa; }
+.bw tr:nth-child(even) td { background: #fff; }
+.bw table { border-bottom: 1.5px solid #000; }
+
+.bw .note, .bw .tip { background: #fff; border: 1px solid #000; border-right: 4px solid #000; }
+.bw .feat div { background: #fff; border: 0.8px solid #999; border-right: 3px solid #000; }
+.bw .feat div:nth-child(3n+2), .bw .feat div:nth-child(3n) { border-right-color: #000; }
+
+.bw img { filter: grayscale(1) brightness(1.12) contrast(0.95); }
+.bw .shot { box-shadow: none; border: 1px solid #000; }
+
+/* نمودارها: کادر سفید با خط مشکی و متن مشکی */
+.bw svg.diagram rect { fill: #fff; stroke: #000; stroke-width: 1.4; }
+.bw svg.diagram text { fill: #000; }
+.bw svg.diagram g[stroke] { stroke: #000; }
+.bw svg.diagram marker path { fill: #000; }
 </style>
 </head>
 <body>
@@ -176,7 +223,7 @@ figcaption { font-size: 9.2pt; color: #5d6779; margin-top: 4px; }
 <table>
   <thead><tr><th style="width:30%">بخش ارائه</th><th style="width:22%">اسلایدها</th><th>استفاده در برنامه‌ی لنزیاب</th></tr></thead>
   <tr><td>مبانی Kivy، Buildozer و مجوزها</td><td>۳ تا ۸</td><td>ساختار برنامه با Kivy، فایل <code>buildozer.spec</code>، درخواست مجوز دوربین و موقعیت در زمان اجرا</td></tr>
-  <tr><td>Plyer، حسگرها و GPS</td><td>۹ تا ۱۶</td><td>کلاس <code>GpsService</code> با <code>gps.configure</code> و <code>gps.start</code>، دکوراتور <code>@mainthread</code>، مدیریت <code>NotImplementedError</code>، توقف GPS در <code>on_pause</code></td></tr>
+  <tr><td>Plyer، حسگرها و GPS</td><td>۹ تا ۱۶</td><td>کلاس <code>GpsService</code> با Plyer، کلاس <code>AndroidLocation</code> با Pyjnius، دکوراتور <code>@mainthread</code>، مدیریت <code>NotImplementedError</code>، توقف GPS در <code>on_pause</code></td></tr>
   <tr><td>دوربین، تست و خطایابی</td><td>۱۷ تا ۲۲</td><td>ویجت <code>Camera</code>، گرفتن عکس از پیش‌نمایش، ذخیره در <code>user_data_dir</code>، اصلاح چرخش پیش‌نمایش، تست اول روی کامپیوتر با شرط <code>platform</code></td></tr>
 </table>
 
@@ -200,15 +247,17 @@ figcaption { font-size: 9.2pt; color: #5d6779; margin-top: 4px; }
 <h2>۱-۴. ابزارها و کتابخانه‌ها</h2>
 <table>
   <thead><tr><th style="width:26%">ابزار</th><th style="width:16%">نسخه</th><th>کاربرد در پروژه</th></tr></thead>
-  <tr><td>Python</td><td class="en">3.13</td><td>زبان برنامه‌نویسی</td></tr>
+  <tr><td>Python</td><td class="en">3.13 / 3.14</td><td>زبان برنامه‌نویسی (۳٫۱۳ روی کامپیوتر، ۳٫۱۴ داخل APK)</td></tr>
   <tr><td>Kivy</td><td class="en">2.3.1</td><td>رابط کاربری، ویجت دوربین، گرافیک و انیمیشن</td></tr>
-  <tr><td>Plyer</td><td class="en">2.1.0</td><td>دسترسی به GPS و لرزش گوشی</td></tr>
+  <tr><td>Plyer</td><td class="en">2.1.0</td><td>GPS روی کامپیوتر (شبیه‌سازی) و لرزش گوشی</td></tr>
+  <tr><td>Pyjnius</td><td class="en">1.7.0</td><td>GPS روی اندروید و باز کردن نقشه با API جاوای اندروید</td></tr>
   <tr><td>arabic-reshaper</td><td class="en">3.0.1</td><td>چسباندن درست حروف فارسی</td></tr>
   <tr><td>python-bidi</td><td class="en">0.4.2 / 0.6</td><td>نمایش راست‌به‌چپ متن فارسی</td></tr>
-  <tr><td>Buildozer و python-for-android</td><td>آخرین نسخه</td><td>ساخت فایل APK برای اندروید</td></tr>
+  <tr><td>Buildozer و python-for-android</td><td class="en">1.6 / develop</td><td>ساخت فایل APK برای اندروید (روی GitHub Actions)</td></tr>
 </table>
 <p>
-کل برنامه در <b>یک فایل</b> به نام <code>main.py</code> نوشته شده و از پایگاه داده استفاده نمی‌کند. عکس‌ها به‌صورت فایل PNG
+کد اصلی برنامه در فایل <code>lenzyab.py</code> است و <code>main.py</code> فقط آن را اجرا می‌کند و اگر خطایی رخ دهد آن را روی
+صفحه نشان می‌دهد. برنامه از پایگاه داده استفاده نمی‌کند؛ عکس‌ها به‌صورت فایل PNG
 و اطلاعات آن‌ها (زمان، مختصات، فیلتر) در یک فایل JSON کوچک کنار عکس‌ها ذخیره می‌شود.
 </p>
 
@@ -259,14 +308,14 @@ Buildozer با خواندن این فایل، پایتون و همه‌ی کتا
 </p>
 <table>
   <thead><tr><th style="width:22%">روش</th><th>توضیح</th><th style="width:28%">استفاده در لنزیاب</th></tr></thead>
-  <tr><td><b>Plyer</b></td><td>یک رابط ساده و یکسان برای GPS، دوربین، شتاب‌سنج، لرزش و … روی همه‌ی سیستم‌عامل‌ها</td><td>GPS و لرزش هنگام عکس گرفتن</td></tr>
-  <tr><td><b>Pyjnius</b></td><td>فراخوانی مستقیم کلاس‌های جاوا و API اندروید از داخل پایتون</td><td>باز کردن نقشه با <code>Intent</code></td></tr>
+  <tr><td><b>Plyer</b></td><td>یک رابط ساده و یکسان برای GPS، دوربین، شتاب‌سنج، لرزش و … روی همه‌ی سیستم‌عامل‌ها</td><td>GPS روی کامپیوتر و لرزش هنگام عکس</td></tr>
+  <tr><td><b>Pyjnius</b></td><td>فراخوانی مستقیم کلاس‌های جاوا و API اندروید از داخل پایتون</td><td>GPS روی اندروید و باز کردن نقشه</td></tr>
   <tr><td><b>کتابخانه‌های تخصصی</b></td><td>مثل Camera4Kivy برای دوربین پیشرفته یا OpenCV برای پردازش تصویر</td><td>استفاده نشده (برای ساده ماندن)</td></tr>
 </table>
 <div class="tip">
 <b>قاعده‌ی کلی ارائه:</b> اول Plyer را امتحان کنید؛ اگر قابلیتی را نداشت سراغ Pyjnius بروید. ما هم همین کار را کردیم: GPS
-با Plyer انجام شده و فقط برای باز کردن لینک نقشه روی اندروید از Pyjnius استفاده کرده‌ایم. برای دوربین هم ویجت داخلی
-<code>Camera</code> خود Kivy کافی بود.
+را اول با Plyer نوشتیم، ولی روی گوشی اندروید ۱۶ هیچ موقعیتی نمی‌رسید؛ پس بخش اندروید را با Pyjnius مستقیم نوشتیم (بخش ۶-۴).
+برای دوربین ویجت داخلی <code>Camera</code> خود Kivy کافی بود.
 </div>
 
 <h2>۲-۴. مجوزها (Permissions) در اندروید</h2>
@@ -374,6 +423,7 @@ Buildozer با خواندن این فایل، پایتون و همه‌ی کتا
   <li><b>ترد جداگانه:</b> تابع <code>on_location</code> از یک ترد دیگر (ترد جاوا) صدا زده می‌شود، ولی تغییر رابط کاربری Kivy فقط از ترد اصلی مجاز است. برای همین روی این تابع دکوراتور <code>@mainthread</code> گذاشته‌ایم.</li>
   <li><b>مصرف باتری:</b> هر چه <code>minTime</code> و <code>minDistance</code> کوچک‌تر باشند، باتری بیشتری مصرف می‌شود. برای برنامه‌ی دوربین یک ثانیه کافی است.</li>
   <li><b>روی کامپیوتر GPS وجود ندارد:</b> Plyer روی ویندوز پیاده‌سازی GPS ندارد و خطای <code>NotImplementedError</code> می‌دهد. ما این خطا را می‌گیریم و به حالت شبیه‌سازی می‌رویم تا بتوانیم برنامه را روی کامپیوتر تست کنیم.</li>
+  <li><b>اندروید ۱۲ به بعد:</b> این نسخه‌های اندروید موقعیت‌ها را دسته‌ای می‌فرستند و Plyer 2.1.0 آن‌ها را دریافت نمی‌کند (همان مشکل اسلاید ۱۶). راه‌حل ما در بخش ۶-۴ آمده است.</li>
   <li><b>سرویس موقعیت خاموش:</b> اگر کاربر Location گوشی را خاموش کرده باشد، <code>on_status</code> پیام <code>provider-disabled</code> می‌فرستد و برنامه در پنل GPS می‌نویسد «سرویس موقعیت گوشی خاموش است».</li>
 </ul>
 
@@ -576,14 +626,15 @@ Kivy ویجتی به نام <code>EffectWidget</code> دارد که فرزندا
 
 <h2>۶-۱. نمای کلی برنامه</h2>
 <p>
-همه‌ی کد در فایل <code>main.py</code> (حدود ۱۳۵۰ خط همراه با توضیحات) است و از چند کلاس تشکیل شده است. کلاس اصلی <code>LenzyabApp</code> صفحه‌ها
+کد اصلی در فایل <code>lenzyab.py</code> (حدود ۱۵۰۰ خط همراه با توضیحات) است و از چند کلاس تشکیل شده است؛ <code>main.py</code>
+فقط برنامه را شروع می‌کند و خطاها را روی صفحه نشان می‌دهد. کلاس اصلی <code>LenzyabApp</code> صفحه‌ها
 را می‌سازد، مجوزها را درخواست می‌کند، چرخه‌ی عمر برنامه را مدیریت می‌کند و ذخیره‌ی عکس‌ها را بر عهده دارد. شکل زیر رابطه‌ی
 بخش‌های اصلی را نشان می‌دهد:
 </p>
 <svg class="diagram" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn">
   <g font-size="13" text-anchor="middle">
     <rect x="250" y="8" width="220" height="50" rx="12" fill="#0b0f17"/><text x="360" y="30" fill="#fff" font-weight="700" direction="ltr">LenzyabApp</text><text x="360" y="48" fill="#9fb0c8" font-size="11">مجوزها، چرخه‌ی عمر، ذخیره‌ی عکس‌ها</text>
-    <rect x="530" y="8" width="180" height="50" rx="12" fill="#c98a07"/><text x="620" y="30" fill="#fff" font-weight="700" direction="ltr">GpsService</text><text x="620" y="48" fill="#fff4d6" font-size="11">Plyer یا شبیه‌سازی</text>
+    <rect x="530" y="8" width="180" height="50" rx="12" fill="#c98a07"/><text x="620" y="30" fill="#fff" font-weight="700" direction="ltr">GpsService</text><text x="620" y="48" fill="#fff4d6" font-size="11">Pyjnius، Plyer یا شبیه‌سازی</text>
     <rect x="10" y="8" width="180" height="50" rx="12" fill="#e9eef6"/><text x="100" y="30" fill="#0f1b33" font-weight="700">فایل‌ها</text><text x="100" y="48" fill="#5d6779" font-size="11" direction="ltr">photos/*.png + photos.json</text>
     <rect x="250" y="88" width="220" height="40" rx="10" fill="#2457c5"/><text x="360" y="113" fill="#fff" font-weight="700" direction="ltr">ScreenManager</text>
     <rect x="540" y="160" width="170" height="44" rx="10" fill="#14907f"/><text x="625" y="187" fill="#fff" font-weight="700" direction="ltr">CameraScreen</text>
@@ -603,12 +654,14 @@ Kivy ویجتی به نام <code>EffectWidget</code> دارد که فرزندا
 <h2>۶-۲. کلاس‌های برنامه</h2>
 <table>
   <thead><tr><th style="width:24%">کلاس / تابع</th><th>وظیفه</th></tr></thead>
+  <tr><td><code>main.py</code></td><td>شروع برنامه؛ نمایش خطا روی صفحه و ذخیره در <code>crash.txt</code> به جای بسته شدن</td></tr>
   <tr><td><code>LenzyabApp</code></td><td>کلاس اصلی؛ ساخت صفحه‌ها، درخواست مجوز، <code>on_pause</code> و <code>on_resume</code>، ذخیره و حذف عکس‌ها و فایل JSON</td></tr>
   <tr><td><code>CameraScreen</code></td><td>صفحه‌ی اصلی؛ دوربین، فیلترها، تایمر، خطوط، مهر، چرخش، گرفتن عکس و پنل GPS</td></tr>
   <tr><td><code>GalleryScreen</code></td><td>نمایش عکس‌ها در جدول سه‌ستونی</td></tr>
   <tr><td><code>ViewerScreen</code></td><td>نمایش یک عکس با اطلاعاتش، باز کردن نقشه و حذف با تأیید</td></tr>
   <tr><td><code>HelpScreen</code></td><td>صفحه‌ی راهنمای قابلیت‌ها</td></tr>
-  <tr><td><code>GpsService</code></td><td>شروع و توقف GPS با Plyer، شبیه‌سازی موقعیت روی کامپیوتر و نگه‌داری مسیر</td></tr>
+  <tr><td><code>GpsService</code></td><td>شروع و توقف GPS، انتخاب روش (اندروید، Plyer یا شبیه‌سازی) و نگه‌داری مسیر</td></tr>
+  <tr><td><code>AndroidLocation</code></td><td>گرفتن موقعیت روی اندروید مستقیماً با Pyjnius و <code>LocationManager</code></td></tr>
   <tr><td><code>DemoCamera</code></td><td>منظره‌ی متحرک روز و شب که وقتی دوربین پیدا نشود جای آن را می‌گیرد</td></tr>
   <tr><td><code>SepiaEffect</code>، <code>CoolEffect</code></td><td>دو فیلتر سفارشی با شیدر GLSL</td></tr>
   <tr><td><code>ShutterButton</code></td><td>دکمه‌ی گرد عکس با انیمیشن فشردن و حلقه‌ی پیشرفت تایمر</td></tr>
@@ -638,32 +691,35 @@ Kivy ویجتی به نام <code>EffectWidget</code> دارد که فرزندا
     <span class="k">else</span>:
         self.gps.set_denied()</pre>
 
-<h2>۶-۴. کلاس GpsService</h2>
+<h2>۶-۴. کلاس‌های GpsService و AndroidLocation</h2>
 <p>
-این کلاس قلب بخش GPS است. در تابع <code>start</code> ابتدا با Plyer کار می‌کنیم؛ اگر Plyer نصب نباشد یا سیستم‌عامل GPS
-نداشته باشد خطای <code>NotImplementedError</code> رخ می‌دهد و به حالت نمایشی می‌رویم که هر ثانیه یک موقعیت ساختگی تولید می‌کند:
+<code>GpsService</code> قلب بخش GPS است و روش گرفتن موقعیت را انتخاب می‌کند: روی اندروید کلاس <code>AndroidLocation</code>، در غیر این
+صورت Plyer، و اگر Plyer خطای <code>NotImplementedError</code> بدهد (مثلاً روی ویندوز) حالت نمایشی که هر ثانیه یک موقعیت ساختگی می‌سازد.
 </p>
-<pre><span class="k">def</span> <span class="f">start</span>(self):
-    <span class="k">try</span>:
-        <span class="k">if</span> gps <span class="k">is</span> None:                       <span class="c"># <bdi>Plyer نصب نیست</bdi></span>
-            <span class="k">raise</span> NotImplementedError
-        gps.configure(on_location=self._on_location, on_status=self._on_status)
-        gps.start(minTime=<span class="s">1000</span>, minDistance=<span class="s">1</span>)
-        self.mode = <span class="s">"waiting"</span>
-    <span class="k">except</span> NotImplementedError:               <span class="c"># <bdi>مثلاً روی ویندوز</bdi></span>
-        self.mode = <span class="s">"demo"</span>
-        self._demo_event = Clock.schedule_interval(self._demo_tick, <span class="s">1.0</span>)
-
-<span class="k">@mainthread</span>                                    <span class="c"># <bdi>callback از ترد دیگر می‌آید</bdi></span>
-<span class="k">def</span> <span class="f">_on_location</span>(self, **kw):
-    self.mode = <span class="s">"real"</span>
-    self._store(kw[<span class="s">"lat"</span>], kw[<span class="s">"lon"</span>],          <span class="c"># <bdi>این دو تضمین شده‌اند</bdi></span>
-                kw.get(<span class="s">"accuracy"</span>), kw.get(<span class="s">"altitude"</span>),
-                kw.get(<span class="s">"speed"</span>), kw.get(<span class="s">"bearing"</span>))</pre>
 <p>
-تابع <code>_store</code> اطلاعات را در یک دیکشنری نگه می‌دارد، شمارنده‌ی گزارش‌ها را زیاد می‌کند، موقعیت را به فهرست مسیر
-اضافه می‌کند (فقط چهل مورد آخر نگه داشته می‌شود) و تابع <code>on_update</code> را صدا می‌زند تا صفحه‌ی دوربین نوار GPS، پنل و
-نمودار مسیر را به‌روز کند. به این ترتیب کلاس GPS هیچ وابستگی‌ای به ویجت‌ها ندارد و فقط خبر می‌دهد که اطلاعات تغییر کرده است.
+در ابتدا GPS اندروید هم با Plyer نوشته شده بود و روی شبیه‌ساز اندروید ۱۱ درست کار می‌کرد، ولی روی گوشی با اندروید ۱۶ برنامه
+همیشه «در حال گرفتن موقعیت» می‌ماند. با خواندن کد Plyer علت پیدا شد: از اندروید ۱۲ به بعد، سیستم موقعیت‌ها را با متد
+<code>onLocationChanged(List)</code> می‌فرستد و Plyer 2.1.0 فقط نسخه‌ی تک‌موقعیتی این متد را دارد. پس طبق قاعده‌ی ارائه سراغ Pyjnius
+رفتیم و رابط <code>LocationListener</code> خود اندروید را با هر دو متد پیاده کردیم:
+</p>
+<pre><span class="k">class</span> <span class="f">Listener</span>(PythonJavaClass):
+    __javainterfaces__ = [<span class="s">"android/location/LocationListener"</span>]
+
+    <span class="k">@java_method</span>(<span class="s">"(Landroid/location/Location;)V"</span>)
+    <span class="k">def</span> <span class="f">onLocationChanged</span>(self, location):            <span class="c"># <bdi>یک موقعیت (اندروید ۱۱ و قبل‌تر)</bdi></span>
+        owner.deliver(location)
+
+    <span class="k">@java_method</span>(<span class="s">"(Ljava/util/List;)V"</span>, name=<span class="s">"onLocationChanged"</span>)
+    <span class="k">def</span> <span class="f">onLocationChangedList</span>(self, locations):       <span class="c"># <bdi>چند موقعیت با هم (اندروید ۱۲+)</bdi></span>
+        owner.deliver(locations.get(locations.size() - <span class="s">1</span>))
+
+<span class="k">for</span> provider <span class="k">in</span> (<span class="s">"gps"</span>, <span class="s">"network"</span>, <span class="s">"fused"</span>):           <span class="c"># <bdi>ماهواره، شبکه، ترکیبی</bdi></span>
+    manager.requestLocationUpdates(provider, <span class="s">1000</span>, <span class="s">1.0</span>, listener, Looper.getMainLooper())</pre>
+<p>
+هر منبع جداگانه درخواست می‌شود تا اگر کاربر فقط «موقعیت تقریبی» را اجازه داده باشد، دست‌کم موقعیت شبکه برسد. همچنین آخرین
+موقعیت ذخیره‌شده‌ی گوشی (<code>getLastKnownLocation</code>) فوراً نمایش داده می‌شود تا کاربر منتظر نماند، و در پنل GPS نوشته می‌شود
+موقعیت از ماهواره آمده یا از شبکه. موقعیت در نهایت به تابع <code>_on_location</code> با دکوراتور <code>@mainthread</code> می‌رسد؛ تابع
+<code>_store</code> آن را ذخیره، به مسیر اضافه و صفحه را به‌روز می‌کند.
 </p>
 
 <h2>۶-۵. ساخت دوربین و حالت نمایشی</h2>
@@ -827,12 +883,14 @@ orientation = portrait
 android.permissions = CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, VIBRATE
 android.api = 33
 android.minapi = 21
-android.archs = arm64-v8a, armeabi-v7a</pre>
+android.archs = arm64-v8a, armeabi-v7a
+p4a.branch = develop</pre>
 <div class="note">
 <b>چرا python-bidi نسخه‌ی ۰٫۴٫۲؟</b> نسخه‌های جدید python-bidi (از ۰٫۵ به بعد) با زبان Rust نوشته شده‌اند و python-for-android
 نمی‌تواند آن‌ها را به‌راحتی برای اندروید بسازد. نسخه‌ی ۰٫۴٫۲ پایتون خالص است و فقط به کتابخانه‌ی <code>six</code> نیاز دارد، برای همین
 آن را در requirements آورده‌ایم. این همان خطای «کتابخانه روی گوشی پیدا نمی‌شود» در اسلاید ۲۲ است: هر کتابخانه‌ای که برنامه
-استفاده می‌کند باید در requirements باشد.
+استفاده می‌کند باید در requirements باشد. <b>چرا شاخه‌ی develop؟</b> آخرین نسخه‌ی منتشرشده‌ی python-for-android در مرحله‌ی pip خطا می‌دهد
+و نسخه‌ی قدیمی‌تر، کتابخانه‌ی <code>filetype</code> را که Kivy 2.3.1 لازم دارد در APK نمی‌گذارد (بخش ۸-۳).
 </div>
 
 <h2>۷-۳. ساخت و نصب APK</h2>
@@ -848,13 +906,18 @@ buildozer android logcat
 adb logcat | grep python</pre>
 <p>
 اولین ساخت چون SDK و NDK اندروید را دانلود و پایتون را کامپایل می‌کند طولانی است (ممکن است نیم ساعت یا بیشتر طول بکشد)؛
-ساخت‌های بعدی خیلی سریع‌تر هستند. فایل APK نهایی در پوشه‌ی <code>bin</code> ساخته می‌شود و می‌توان آن را جداگانه هم روی گوشی نصب کرد.
+ساخت‌های بعدی خیلی سریع‌تر هستند. فایل APK نهایی در پوشه‌ی <code>bin</code> ساخته می‌شود.
+</p>
+<p>
+ما برای اینکه چند گیگابایت SDK و NDK را روی کامپیوتر دانلود نکنیم، همین مراحل را در <b>GitHub Actions</b> اجرا کردیم: با هر تغییر کد،
+سرور GitHub خودش APK را می‌سازد و فقط فایل نهایی (حدود ۴۰ مگابایت) دانلود می‌شود. یک گردش‌کار دیگر هم APK را روی شبیه‌ساز
+اندروید نصب و اجرا می‌کند و لاگ و تصویر صفحه را برمی‌گرداند.
 </p>
 
 <!-- ======================= فصل ۸ ======================= -->
 <h1 class="chapter"><span class="num">فصل ۸</span>تست و خطایابی</h1>
 
-<h2>۸-۱. تست روی کامپیوتر</h2>
+<h2>۸-۱. تست روی کامپیوتر، شبیه‌ساز و گوشی</h2>
 <p>
 برنامه روی ویندوز ۱۱ با پایتون ۳٫۱۳ و Kivy ۲٫۳٫۱ اجرا و همه‌ی قابلیت‌ها تست شد. برای اینکه تست تکرارپذیر باشد، یک اسکریپت
 کوچک نوشتیم که برنامه را باز می‌کند و به ترتیب فیلترها را عوض می‌کند، عکس می‌گیرد، تایمر را روشن می‌کند، صفحه‌ها را باز
@@ -863,38 +926,31 @@ adb logcat | grep python</pre>
 <table>
   <thead><tr><th style="width:5%">#</th><th style="width:38%">سناریو</th><th>نتیجه‌ی مورد انتظار</th><th style="width:11%">نتیجه</th></tr></thead>
   <tr><td>۱</td><td>اجرا بدون دوربین و بدون GPS</td><td>دوربین نمایشی و موقعیت شبیه‌سازی‌شده بدون خطا</td><td>✔ موفق</td></tr>
-  <tr><td>۲</td><td>عکس گرفتن با هر شش فیلتر</td><td>شش فایل PNG با فیلتر درست و مهر تاریخ و مختصات</td><td>✔ موفق</td></tr>
-  <tr><td>۳</td><td>بررسی شفافیت عکس‌ها</td><td>کانال alpha همه‌ی پیکسل‌ها ۲۵۵ باشد</td><td>✔ موفق</td></tr>
-  <tr><td>۴</td><td>تایمر ۱۰ ثانیه</td><td>شمارش معکوس، حلقه‌ی پیشرفت و عکس بعد از ۱۰ ثانیه</td><td>✔ موفق</td></tr>
-  <tr><td>۵</td><td>جابه‌جایی دوربین</td><td>منظره‌ی شب و پیام «دوربین جلو»</td><td>✔ موفق</td></tr>
-  <tr><td>۶</td><td>خطوط راهنما و مهر مکان</td><td>خطوط فقط روی پیش‌نمایش؛ مهر روی عکس</td><td>✔ موفق</td></tr>
-  <tr><td>۷</td><td>چرخش پیش‌نمایش</td><td>چرخش ۹۰ درجه‌ای و پر شدن کامل کادر</td><td>✔ موفق</td></tr>
-  <tr><td>۸</td><td>پنل GPS</td><td>نمایش شش مقدار و رسم مسیر</td><td>✔ موفق</td></tr>
-  <tr><td>۹</td><td>گالری، نمایش و حذف عکس</td><td>نمایش جدیدترین اول، اطلاعات درست، تأیید قبل از حذف</td><td>✔ موفق</td></tr>
-  <tr><td>۱۰</td><td>بستن و باز کردن دوباره‌ی برنامه</td><td>عکس‌ها و اطلاعاتشان از فایل JSON دوباره خوانده شوند</td><td>✔ موفق</td></tr>
-  <tr><td>۱۱</td><td>تبدیل تاریخ شمسی</td><td>۲۰۲۶/۱۲/۰۵ ← ۱۴۰۵/۰۹/۱۴ و ۲۰۲۵/۰۳/۲۱ ← ۱۴۰۴/۰۱/۰۱</td><td>✔ موفق</td></tr>
+  <tr><td>۲</td><td>عکس گرفتن با هر شش فیلتر</td><td>شش PNG با فیلتر و مهر درست؛ alpha همه‌ی پیکسل‌ها ۲۵۵</td><td>✔ موفق</td></tr>
+  <tr><td>۳</td><td>تایمر ۱۰ ثانیه</td><td>شمارش معکوس، حلقه‌ی پیشرفت و عکس بعد از ۱۰ ثانیه</td><td>✔ موفق</td></tr>
+  <tr><td>۴</td><td>جابه‌جایی دوربین، خطوط، مهر و چرخش</td><td>منظره‌ی شب؛ خطوط فقط روی پیش‌نمایش؛ پر شدن کادر بعد از چرخش</td><td>✔ موفق</td></tr>
+  <tr><td>۵</td><td>پنل GPS، گالری و حذف</td><td>شش مقدار و مسیر؛ جدیدترین عکس اول؛ تأیید قبل از حذف</td><td>✔ موفق</td></tr>
+  <tr><td>۶</td><td>بستن و باز کردن دوباره‌ی برنامه</td><td>عکس‌ها و اطلاعاتشان از فایل JSON دوباره خوانده شوند</td><td>✔ موفق</td></tr>
+  <tr><td>۷</td><td>تبدیل تاریخ شمسی</td><td>۲۰۲۶/۱۲/۰۵ ← ۱۴۰۵/۰۹/۱۴ و ۲۰۲۵/۰۳/۲۱ ← ۱۴۰۴/۰۱/۰۱</td><td>✔ موفق</td></tr>
+  <tr><td>۸</td><td>اجرای APK روی شبیه‌ساز اندروید ۱۳</td><td>باز شدن برنامه، تصویر دوربین و رسیدن موقعیت GPS</td><td>✔ موفق</td></tr>
+  <tr><td>۹</td><td>اجرای APK روی گوشی POCO X7 Pro (اندروید ۱۶)</td><td>باز شدن برنامه، عکس گرفتن و ذخیره</td><td>✔ موفق</td></tr>
 </table>
 
 <h2>۸-۲. چک‌لیست تست روی گوشی</h2>
-<p>
-GPS و دوربین روی شبیه‌ساز اندروید محدود هستند و بهتر است روی گوشی واقعی تست شوند. موارد زیر باید بعد از نصب APK روی گوشی
-بررسی شوند:
-</p>
 <ul>
-  <li>پنجره‌ی مجوز دوربین و موقعیت هنگام اولین اجرا نمایش داده شود و رد کردن هر کدام باعث بسته شدن برنامه نشود.</li>
-  <li>در فضای باز، نقطه‌ی نوار GPS بعد از چند ثانیه فیروزه‌ای شود و دقت به چند متر برسد؛ داخل ساختمان ممکن است موقعیت دیر برسد یا دقت کمتر باشد.</li>
-  <li>با خاموش کردن Location گوشی، پیام «سرویس موقعیت گوشی خاموش است» در پنل GPS دیده شود.</li>
-  <li>جهت پیش‌نمایش بررسی و در صورت نیاز با دکمه‌ی چرخش اصلاح شود؛ دوربین جلو و عقب هر دو کار کنند.</li>
-  <li>با زدن دکمه‌ی Home و برگشتن به برنامه، دوربین و GPS دوباره کار کنند؛ دکمه‌ی بازگشت گوشی و دکمه‌ی «نمایش روی نقشه» درست عمل کنند.</li>
+  <li>رد کردن مجوز دوربین یا موقعیت نباید برنامه را ببندد؛ با خاموش کردن Location گوشی، پنل GPS باید پیام «سرویس موقعیت خاموش است» بدهد.</li>
+  <li>در فضای باز نقطه‌ی GPS فیروزه‌ای و دقت چند متر شود؛ داخل ساختمان ابتدا موقعیت شبکه یا آخرین موقعیت ذخیره‌شده نمایش داده می‌شود.</li>
+  <li>جهت پیش‌نمایش (دکمه‌ی چرخش)، دوربین جلو و عقب، دکمه‌ی Home و بازگشت گوشی و «نمایش روی نقشه» بررسی شوند.</li>
 </ul>
 
 <h2>۸-۳. مشکلاتی که در حین ساخت پروژه حل کردیم</h2>
 <table>
   <thead><tr><th style="width:30%">مشکل</th><th style="width:28%">علت</th><th>راه‌حل</th></tr></thead>
-  <tr><td>برنامه روی کامپیوتر با ساخت Camera خطا می‌داد</td><td>هیچ ارائه‌دهنده‌ی دوربینی (OpenCV یا GStreamer) نصب نبود</td><td>ساخت دوربین در <code>try</code> و استفاده از <code>DemoCamera</code></td></tr>
-  <tr><td><code>NotImplementedError</code> از Plyer</td><td>Plyer روی ویندوز GPS ندارد</td><td>گرفتن خطا و رفتن به حالت شبیه‌سازی موقعیت</td></tr>
+  <tr><td>روی کامپیوتر دوربین و GPS نبود</td><td>ارائه‌دهنده‌ی دوربین نصب نبود؛ Plyer روی ویندوز GPS ندارد</td><td><code>DemoCamera</code> و شبیه‌سازی موقعیت (بخش‌های ۶-۴ و ۶-۵)</td></tr>
   <tr><td>عکس‌های ذخیره‌شده نیمه‌شفاف بودند</td><td>محاسبه‌ی alpha هنگام ترکیب رنگ‌های نیمه‌شفاف در FBO</td><td>۲۵۵ کردن بایت alpha همه‌ی پیکسل‌ها قبل از ذخیره</td></tr>
   <tr><td>جای عرض و طول جغرافیایی در متن فارسی عوض می‌شد</td><td>الگوریتم bidi اعداد جداشده با کاما را جابه‌جا می‌کند</td><td>آماده کردن جداگانه‌ی بخش فارسی و مختصات</td></tr>
+  <tr><td>روی گوشی فقط صفحه‌ی loading می‌آمد و برنامه بسته می‌شد</td><td>Kivy 2.3.1 به <code>filetype</code> نیاز دارد و python-for-android قدیمی آن را در APK نمی‌گذاشت</td><td>اجرای APK روی شبیه‌ساز و خواندن لاگ؛ ساخت با شاخه‌ی develop</td></tr>
+  <tr><td>روی گوشی موقعیت GPS نمی‌رسید</td><td>Plyer 2.1.0 متد <code>onLocationChanged(List)</code> اندروید ۱۲+ را ندارد</td><td>کلاس <code>AndroidLocation</code> با Pyjnius (بخش ۶-۴)</td></tr>
   <tr><td>python-bidi جدید برای اندروید ساخته نمی‌شود</td><td>نسخه‌های ۰٫۵ به بعد با Rust نوشته شده‌اند</td><td>استفاده از نسخه‌ی ۰٫۴٫۲ و افزودن <code>six</code></td></tr>
 </table>
 
